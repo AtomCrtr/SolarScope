@@ -1,5 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { setTimeout as wait } from 'node:timers/promises'
+import { unhealthySources } from './health-report.mjs'
 
 const sourceRoot = path.resolve('src/app')
 const solarBotSourcesFile = path.resolve('src/lib/content/solarbot-sources.ts')
@@ -63,8 +65,15 @@ for (const url of solarBotSourceUrls) {
 }
 
 try {
-  const response = await fetch(`${siteUrl}/api/health`, { signal: AbortSignal.timeout(20_000) })
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  let down = []
+  // A source can miss one request: only report those still down after three tries.
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    const response = await fetch(`${siteUrl}/api/health`, { signal: AbortSignal.timeout(30_000) })
+    down = unhealthySources(await response.json().catch(() => null))
+    if (!down.length) break
+    if (attempt < 3) await wait(15_000)
+  }
+  if (down.length) throw new Error(`source(s) down: ${down.join(', ')}`)
   console.log(`Health OK   ${siteUrl}/api/health`)
 } catch (error) {
   failures.push(`Health endpoint: ${error instanceof Error ? error.message : 'unknown error'}`)

@@ -19,7 +19,7 @@ function getFlareColor(cls: string): string {
     if (cls.startsWith('X')) return '#f87171'
     if (cls.startsWith('M')) return '#f97316'
     if (cls.startsWith('C')) return '#f59e0b'
-    return '#64748b'
+    return '#94a3b8'
 }
 
 function getFlareDesc(cls: string, en = false): string {
@@ -34,18 +34,20 @@ export default function SolarFlareHistory() {
     const [flares, setFlares] = useState<SolarFlare[]>([])
     const [wind, setWind] = useState<PlasmaEntry[]>([])
     const [flareLoading, setFlareLoading] = useState(true)
+    const [flaresAvailable, setFlaresAvailable] = useState(true)
     const [windLoading, setWindLoading] = useState(true)
     const [windState, setWindState] = useState<HistorySourceState>('unavailable')
     const [windCachedAt, setWindCachedAt] = useState<string | null>(null)
 
     useEffect(() => {
-        // Solar flare history (NOAA SWPC)
+        // Solar flare history (NASA DONKI). An error must not look like « no flares ».
         fetch('/api/solar-flares')
-            .then(r => r.json())
-            .then((data: SolarFlare[]) => {
-                setFlares(Array.isArray(data) ? data.slice(-20).reverse() : [])
+            .then(async r => {
+                const data: unknown = r.ok ? await r.json() : null
+                if (!Array.isArray(data)) throw new Error('solar flares unavailable')
+                setFlares((data as SolarFlare[]).slice(-20).reverse())
             })
-            .catch(() => setFlares([]))
+            .catch(() => setFlaresAvailable(false))
             .finally(() => setFlareLoading(false))
 
         // Solar wind data (NOAA real-time)
@@ -160,6 +162,10 @@ export default function SolarFlareHistory() {
 
                 {flareLoading ? (
                     <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>⏳ {en ? 'Loading flares…' : 'Chargement des éruptions…'}</div>
+                ) : !flaresAvailable ? (
+                    <div role="status" className="space-data-empty is-unavailable">
+                        <SpaceIcon name="signal" size={18} className="inline-icon" /> {en ? 'Flare list temporarily unavailable. We cannot say whether the Sun has been quiet.' : 'Liste des éruptions temporairement indisponible. On ne peut pas dire si le Soleil a été calme.'}
+                    </div>
                 ) : flares.length === 0 ? (
                     <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
                         <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}><SpaceIcon name="sun" size={18} className="inline-icon" /></div>
@@ -183,8 +189,8 @@ export default function SolarFlareHistory() {
                         </div>
 
                         {/* Flare table */}
-                        <div style={{ overflow: 'hidden', borderRadius: '0.75rem', border: '1px solid rgba(255,255,255,0.06)' }}>
-                            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
+                        <div role="region" tabIndex={0} aria-label={en ? 'Solar flare table' : 'Tableau des éruptions solaires'} style={{ overflowX: 'auto', borderRadius: '0.75rem', border: '1px solid rgba(255,255,255,0.06)' }}>
+                            <table style={{ width: '100%', whiteSpace: 'nowrap', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
                                 <thead>
                                     <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', background: 'rgba(0,0,0,0.2)' }}>
                                         {(en ? ['Class', 'Start (UTC)', 'Peak', 'End', 'Region', 'Impact'] : ['Classe', 'Début (UTC)', 'Pic', 'Fin', 'Région', 'Impact']).map(h => (

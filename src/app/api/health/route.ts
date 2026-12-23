@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
-import { getDashboardData, getIssPosition, getSpaceWeatherData } from '@/lib/data/space-data'
+import { getApodWithFallback } from '@/lib/data/apod'
+import { getDashboardData, getIssPosition, getSolarFlares, getSpaceWeatherData } from '@/lib/data/space-data'
 import { checkGeminiAvailability } from '@/lib/server/gemini-health'
 import { summarizeServiceHealth } from '@/lib/server/health-status'
 
@@ -8,10 +9,12 @@ export const dynamic = 'force-dynamic'
 export async function GET() {
   const startedAt = Date.now()
   try {
-    const [dashboardResult, positionResult, weatherResult, geminiResult] = await Promise.allSettled([
+    const [dashboardResult, positionResult, weatherResult, flaresResult, apodResult, geminiResult] = await Promise.allSettled([
       getDashboardData(),
       getIssPosition(),
       getSpaceWeatherData(),
+      getSolarFlares(),
+      getApodWithFallback(),
       checkGeminiAvailability(),
     ])
     const dashboardSources = dashboardResult.status === 'fulfilled'
@@ -24,6 +27,8 @@ export async function GET() {
       ...dashboardSources,
       issPosition: positionResult.status === 'fulfilled',
       ...weatherSources,
+      flares: flaresResult.status === 'fulfilled',
+      apod: apodResult.status === 'fulfilled' && apodResult.value.source === 'nasa',
       gemini: geminiResult.status === 'fulfilled' && geminiResult.value,
     }
     const health = summarizeServiceHealth(sources)

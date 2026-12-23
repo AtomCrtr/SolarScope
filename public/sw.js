@@ -21,9 +21,26 @@ self.addEventListener('activate', event => {
 })
 
 function putInCache(request, response) {
-  if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()))
+  if (response.ok) {
+    // Clone now: once the page starts reading the response, it can no longer be copied.
+    const copy = response.clone()
+    caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).catch(() => undefined)
+  }
   return response
 }
+
+// Pages opened from a link, sent by ServiceWorkerRegistration.tsx.
+self.addEventListener('message', event => {
+  if (event.data?.type !== 'keep-offline' || !Array.isArray(event.data.urls)) return
+  const urls = event.data.urls
+    .map(value => new URL(value, self.location.origin))
+    .filter(url => url.origin === self.location.origin && !url.pathname.startsWith('/api/'))
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => Promise.allSettled(
+      urls.map(async url => (await cache.match(url.href)) || cache.add(url.href)),
+    )),
+  )
+})
 
 self.addEventListener('fetch', event => {
   const { request } = event

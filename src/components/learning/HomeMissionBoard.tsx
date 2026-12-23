@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from '@/components/ui/LocaleLink'
 import { useEffect, useMemo, useState } from 'react'
 import { MISSION_IDS, PROGRESS_EVENT, readLocalProgress, visitMission, type LocalProgress, type MissionId } from '@/lib/client/local-progress'
+import { AUDIENCE_STORAGE_KEY, setReadingLevel } from '@/lib/client/reading-level'
 import { readStorage, writeStorage } from '@/lib/client/safe-storage'
 import Cosmo from '@/components/learning/Cosmo'
 import { SkyScatterArt, TransitArt } from '@/components/learning/MissionArt'
@@ -185,8 +186,6 @@ const CONTENT: Record<'fr' | 'en', Record<Audience, AudienceContent>> = {
   },
 }
 
-const AUDIENCE_STORAGE_KEY = 'solarscope-audience-v1'
-
 const STEPS: Record<'fr' | 'en', [string, string, string]> = {
   fr: ['Découvre', 'Observe', 'Relève le défi'],
   en: ['Discover', 'Observe', 'Take the challenge'],
@@ -254,6 +253,7 @@ export default function HomeMissionBoard({ locale, hero }: HomeMissionBoardProps
   const selectAudience = (next: Audience) => {
     setAudience(next)
     writeStorage(AUDIENCE_STORAGE_KEY, next)
+    setReadingLevel(null)
   }
 
   const markVisited = (mission?: MissionId) => {

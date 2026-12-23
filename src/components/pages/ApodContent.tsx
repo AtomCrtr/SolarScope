@@ -40,12 +40,12 @@ export default async function ApodContent({ locale }: { locale: SiteLocale }) {
                     <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', minHeight: 360 }} className="max-md:grid-cols-1">
                         <div style={{ position: 'relative', overflow: 'hidden', minHeight: 320 }}>
                             {hero.media_type === 'image' ? (
-                                <Image src={hero.url} alt={hero.title} fill priority sizes="(max-width: 768px) 100vw, 55vw" style={{ objectFit: 'cover', display: 'block' }} />
+                                <Image src={hero.image} alt={hero.alt} lang="en" fill priority sizes="(max-width: 768px) 100vw, 55vw" style={{ objectFit: 'cover', display: 'block' }} />
                             ) : (
                                 <div className="apod-video-preview">
-                                    {hero.thumbnail_url && <Image src={hero.thumbnail_url} alt="" fill priority sizes="(max-width: 768px) 100vw, 55vw" style={{ objectFit: 'cover' }} />}
+                                    <Image src={hero.image} alt={hero.alt} lang="en" fill priority sizes="(max-width: 768px) 100vw, 55vw" style={{ objectFit: 'cover' }} />
                                     <div aria-hidden="true" className="apod-video-overlay">▶</div>
-                                    <a href={hero.url} target="_blank" rel="noopener noreferrer">{copy.video}</a>
+                                    <a href={hero.page} target="_blank" rel="noopener noreferrer">{copy.video}</a>
                                 </div>
                             )}
                         </div>
@@ -60,7 +60,7 @@ export default async function ApodContent({ locale }: { locale: SiteLocale }) {
                             {copy.english && <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginBottom: '1.5rem' }}>{copy.english}</p>}
                             <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
                                 <a
-                                    href={hero.media_type === 'video' ? hero.url : 'https://apod.nasa.gov/apod/'}
+                                    href={hero.page}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="btn-primary"
@@ -81,7 +81,7 @@ export default async function ApodContent({ locale }: { locale: SiteLocale }) {
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 {gallery.map((p: ApodEntry, i: number) => (
                     <div key={i} className="card" style={{ overflow: 'hidden', padding: 0 }}>
-                        <Image src={p.url} alt={p.title} width={600} height={400} sizes="(max-width: 768px) 50vw, 25vw" style={{ width: '100%', height: '160px', objectFit: 'cover' }} />
+                        <Image src={p.image} alt={p.alt} lang="en" width={600} height={400} sizes="(max-width: 768px) 50vw, 25vw" style={{ width: '100%', height: '160px', objectFit: 'cover' }} />
                         <div style={{ padding: '0.75rem' }}>
                             <p style={{ color: 'var(--text)', fontSize: '0.78rem', fontWeight: 600, lineHeight: 1.4 }}>{p.title?.slice(0, 50)}{p.title?.length > 50 ? '…' : ''}</p>
                             <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', marginTop: '0.3rem' }}><SpaceIcon name="calendar" size={18} className="inline-icon" /> {p.date}</p>
