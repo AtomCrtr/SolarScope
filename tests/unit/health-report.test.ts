@@ -3,7 +3,7 @@ import { unhealthySources } from '../../scripts/health-report.mjs'
 
 describe('weekly health report', () => {
   it('names every source that is down, even when the endpoint answers 200', () => {
-    expect(unhealthySources({ status: 'degraded', sources: { flares: false, apod: true, gemini: false } })).toEqual(['flares', 'gemini'])
+    expect(unhealthySources({ status: 'degraded', sources: { flares: false, apod: true, crew: false } })).toEqual(['flares', 'crew'])
   })
 
   it('accepts a fully healthy answer', () => {

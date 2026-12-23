@@ -226,18 +226,18 @@ export const ENGLISH_LEARNING_TOPICS: Record<LearningTopicId, LearningTopic> = {
   solarbot: {
     label: 'SOLARBOT MISSION',
     question: 'How do you ask SolarBot a good question?',
-    summary: 'Ask one thing at a time and say if you want a very simple answer. SolarBot can make mistakes: never share personal information, and check important facts.',
-    analogy: 'SolarBot is like a very fast research buddy, but sometimes it needs a human to check its work.',
+    summary: 'Ask one thing at a time, with simple words. SolarBot looks for these words in its list of answers that are already written. If it does not have the answer, it tells you.',
+    analogy: 'SolarBot is like a little book of questions and answers: it helps you find the right page quickly, but it cannot make up a missing page.',
     takeaways: [
-      'You can ask: “Explain it as if I were 8 years old.”',
+      'One or two precise words are often enough: “black hole”, “Saturn”.',
       'A made-up story must stay different from a scientific fact.',
       'Never give your full name, your address or your school.',
     ],
     glossary: [
-      { term: 'Artificial intelligence', definition: 'A program that can write an answer by learning from lots of examples.' },
-      { term: 'Check', definition: 'Compare a piece of information with a reliable source.' },
+      { term: 'Keyword', definition: 'An important word that helps to find an answer.' },
+      { term: 'Source', definition: 'The place where a piece of information comes from, such as a NASA page.' },
     ],
-    deepDive: 'SolarBot is told to use short sentences and to say when it is unsure. But an AI does not understand the world the way a human does, and it can give an answer that sounds right but is wrong.',
-    challenge: 'Ask a question, then ask SolarBot to sum up its answer in a single sentence.',
+    deepDive: 'SolarBot is not an artificial intelligence. It is a program that compares the words in your question with a list, then shows a text written in advance using official pages. It can misunderstand a question: look carefully at the title of the answer and its source.',
+    challenge: 'Ask a question, then explain the answer to someone in a single sentence.',
   },
 }

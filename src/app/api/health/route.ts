@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getApodWithFallback } from '@/lib/data/apod'
 import { getDashboardData, getIssPosition, getSolarFlares, getSpaceWeatherData } from '@/lib/data/space-data'
-import { checkGeminiAvailability } from '@/lib/server/gemini-health'
 import { summarizeServiceHealth } from '@/lib/server/health-status'
 
 export const dynamic = 'force-dynamic'
@@ -9,13 +8,12 @@ export const dynamic = 'force-dynamic'
 export async function GET() {
   const startedAt = Date.now()
   try {
-    const [dashboardResult, positionResult, weatherResult, flaresResult, apodResult, geminiResult] = await Promise.allSettled([
+    const [dashboardResult, positionResult, weatherResult, flaresResult, apodResult] = await Promise.allSettled([
       getDashboardData(),
       getIssPosition(),
       getSpaceWeatherData(),
       getSolarFlares(),
       getApodWithFallback(),
-      checkGeminiAvailability(),
     ])
     const dashboardSources = dashboardResult.status === 'fulfilled'
       ? dashboardResult.value.sources
@@ -29,7 +27,6 @@ export async function GET() {
       ...weatherSources,
       flares: flaresResult.status === 'fulfilled',
       apod: apodResult.status === 'fulfilled' && apodResult.value.source === 'nasa',
-      gemini: geminiResult.status === 'fulfilled' && geminiResult.value,
     }
     const health = summarizeServiceHealth(sources)
 
@@ -39,7 +36,6 @@ export async function GET() {
         checkedAt: new Date().toISOString(),
         latencyMs: Date.now() - startedAt,
         sources,
-        features: { solarBot: sources.gemini ? 'gemini' : 'fallback' },
       },
       {
         status: health.httpStatus,

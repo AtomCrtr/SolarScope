@@ -1,57 +1,48 @@
 'use client'
 
 import { Fragment, useState, useRef, useEffect } from 'react'
-import SpaceIcon, { type SpaceIconName } from '@/components/ui/SpaceIcon'
+import SpaceIcon from '@/components/ui/SpaceIcon'
 
 import KidsGuide from '@/components/learning/KidsGuide'
-import SolarBotSourceLinks, { SolarBotReliabilityNote } from '@/components/assistant/SolarBotSourceLinks'
-import type { PublicSolarBotSource } from '@/lib/content/solarbot-sources'
-import SolarBotStatus, { useSolarBotStatus } from '@/components/assistant/SolarBotStatus'
-import { askSolarBot } from '@/components/assistant/ask-solarbot'
+import SolarBotSourceLinks from '@/components/assistant/SolarBotSourceLinks'
+import { answerSolarBot } from '@/lib/content/solarbot'
+import { SOLARBOT_THEMES, SOLARBOT_TOPICS } from '@/lib/content/solarbot-answers'
+import { SOLARBOT_SOURCES, type SolarBotSource } from '@/lib/content/solarbot-sources'
+import { SOLARBOT_STORIES } from '@/lib/content/solarbot-stories'
 import { useSiteLocale } from '@/components/layout/LanguageToggle'
+import type { SiteLocale } from '@/lib/i18n/paths'
 
 interface Message {
     role: 'user' | 'bot'
     text: string
     time: string
-    sources?: PublicSolarBotSource[]
-    degraded?: boolean
+    sources?: SolarBotSource[]
+}
+
+const QUICK_TOPICS = ['stars-shine', 'black-hole', 'mars-life', 'telescopes', 'galaxy', 'moon-phases', 'planet-count', 'star-birth']
+
+function questionOf(id: string, locale: SiteLocale) {
+    return SOLARBOT_TOPICS.find(topic => topic.id === id)!.question[locale]
 }
 
 const COPY = {
     fr: {
         time: 'fr-FR', now: 'maintenant',
-        welcome: 'Bonjour ! Je suis **SolarBot**, ton compagnon spatial.\n\nPose une question à la fois et je l’expliquerai avec des mots simples. Je peux parfois me tromper : vérifie les faits importants et ne partage jamais ton nom complet, ton adresse ou ton école.',
-        quick: ['Pourquoi les étoiles brillent-elles ?', 'C’est quoi un trou noir ?', 'Y a-t-il de la vie sur Mars ?', 'Comment fonctionne un télescope ?', 'Qu’est-ce qu’une galaxie ?', 'Pourquoi la Lune change-t-elle de forme ?', 'Combien de planètes dans le Système solaire ?', 'Comment naît une étoile ?'],
-        stories: [
-            { icon: 'rocket', label: 'Premier pas sur la Lune', prompt: 'Raconte l’histoire du premier pas de Neil Armstrong sur la Lune en 1969, comme si l’enfant y était. 200 mots maximum, style aventure pour enfants de 8 à 12 ans.' },
-            { icon: 'target', label: 'Voyage vers un trou noir', prompt: 'Raconte l’histoire d’un vaisseau spatial qui s’approche d’un trou noir. Explique ce qui arrive au temps et à la lumière. 200 mots maximum, pour enfants de 8 à 12 ans.' },
-            { icon: 'mars', label: 'Découverte sur Mars', prompt: 'Raconte l’histoire d’un rover qui découvre quelque chose de surprenant sur Mars. 200 mots maximum, pour enfants de 8 à 12 ans.' },
-            { icon: 'sparkle', label: 'Rencontre extraterrestre', prompt: 'Raconte l’histoire d’un premier contact avec des extraterrestres amicaux, en précisant que c’est de la fiction. 200 mots maximum, pour enfants de 8 à 12 ans.' },
-            { icon: 'drop', label: 'Mission sur Europe', prompt: 'Raconte l’histoire d’une mission qui explore l’océan sous la glace d’Europe, une lune de Jupiter. 200 mots maximum, pour enfants de 8 à 12 ans.' },
-        ],
-        subtitle: 'Pose une question et demande une explication courte, une comparaison ou une histoire clairement annoncée.',
-        tabs: { chat: 'Chat', story: 'Histoires IA' }, inputLabel: 'Question pour SolarBot', placeholder: 'Pose ta question sur l’espace…', send: 'Envoyer la question', clear: 'Effacer la conversation', clearTitle: 'Effacer',
-        storiesTitle: 'Histoires spatiales assistées', storiesText: 'Choisis un thème. Gemini écrit l’aventure lorsqu’il est disponible ; sinon SolarBot propose une histoire de secours clairement signalée.',
-        writing: 'SolarBot écrit…', generate: 'Écrire l’histoire !',
-        privacy: 'Ne partage jamais ton nom complet, ton adresse ou ton école. SolarBot peut se tromper : vérifie les informations importantes grâce aux sources scientifiques proposées sur le site.',
+        welcome: 'Bonjour ! Je suis **SolarBot**, ton compagnon spatial.\n\nJe ne suis pas une intelligence artificielle : je choisis parmi des réponses **déjà écrites** à partir de pages de la NASA. Pose-moi une question à la fois, ou choisis-en une dans la liste. Si je ne sais pas, je te le dirai !',
+        subtitle: 'Pose une question sur l’espace, ou lis une petite histoire. Chaque réponse indique ses sources.',
+        badge: 'Réponses préparées, sans IA', all: 'Voir toutes les questions', tabs: { chat: 'Questions', story: 'Histoires' }, inputLabel: 'Question pour SolarBot', placeholder: 'Pose ta question sur l’espace…', send: 'Envoyer la question', clear: 'Effacer la conversation', clearTitle: 'Effacer',
+        storiesTitle: 'Histoires de l’espace', storiesText: 'Choisis une histoire à lire. À la fin, découvre ce qui est vrai et ce qui est inventé.',
+        kind: { true: 'Histoire vraie', invented: 'Histoire inventée' }, truth: 'Vrai ou inventé ?',
+        privacy: 'Tes questions restent dans ton navigateur : elles ne sont envoyées nulle part et s’effacent quand tu quittes la page. Garde tout de même l’habitude de ne jamais écrire ton nom, ton adresse ou ton école sur Internet.',
     },
     en: {
         time: 'en-GB', now: 'now',
-        welcome: 'Hello! I am **SolarBot**, your space companion.\n\nAsk one question at a time and I will explain it with simple words. I can sometimes be wrong: check important facts, and never share your full name, your address or your school.',
-        quick: ['Why do stars shine?', 'What is a black hole?', 'Is there life on Mars?', 'How does a telescope work?', 'What is a galaxy?', 'Why does the Moon change shape?', 'How many planets are in the Solar System?', 'How is a star born?'],
-        stories: [
-            { icon: 'rocket', label: 'First step on the Moon', prompt: 'Tell the story of Neil Armstrong’s first step on the Moon in 1969, as if the child were there. 200 words maximum, an adventure for children aged 8 to 12.' },
-            { icon: 'target', label: 'Journey to a black hole', prompt: 'Tell the story of a spaceship getting close to a black hole. Explain what happens to time and light. 200 words maximum, for children aged 8 to 12.' },
-            { icon: 'mars', label: 'Discovery on Mars', prompt: 'Tell the story of a rover finding something surprising on Mars. 200 words maximum, for children aged 8 to 12.' },
-            { icon: 'sparkle', label: 'Meeting aliens', prompt: 'Tell the story of a first meeting with friendly aliens, making clear that it is fiction. 200 words maximum, for children aged 8 to 12.' },
-            { icon: 'drop', label: 'Mission to Europa', prompt: 'Tell the story of a mission exploring the ocean under the ice of Europa, a moon of Jupiter. 200 words maximum, for children aged 8 to 12.' },
-        ],
-        subtitle: 'Ask a question and ask for a short explanation, a comparison or a story clearly marked as a story.',
-        tabs: { chat: 'Chat', story: 'AI stories' }, inputLabel: 'Question for SolarBot', placeholder: 'Ask your question about space…', send: 'Send the question', clear: 'Clear the conversation', clearTitle: 'Clear',
-        storiesTitle: 'Assisted space stories', storiesText: 'Choose a theme. Gemini writes the adventure when it is available; otherwise SolarBot offers a backup story, clearly marked.',
-        writing: 'SolarBot is writing…', generate: 'Write the story!',
-        privacy: 'Never share your full name, your address or your school. SolarBot can be wrong: check important information with the science sources offered on the site.',
+        welcome: 'Hello! I am **SolarBot**, your space companion.\n\nI am not an artificial intelligence: I choose from answers that were **already written** using NASA pages. Ask me one question at a time, or pick one from the list. If I do not know, I will tell you!',
+        subtitle: 'Ask a question about space, or read a short story. Every answer names its sources.',
+        badge: 'Prepared answers, no AI', all: 'See all the questions', tabs: { chat: 'Questions', story: 'Stories' }, inputLabel: 'Question for SolarBot', placeholder: 'Ask your question about space…', send: 'Send the question', clear: 'Clear the conversation', clearTitle: 'Clear',
+        storiesTitle: 'Space stories', storiesText: 'Choose a story to read. At the end, find out what is true and what is made up.',
+        kind: { true: 'True story', invented: 'Made-up story' }, truth: 'True or made up?',
+        privacy: 'Your questions stay in your browser: they are not sent anywhere and disappear when you leave the page. Still, keep the habit of never writing your name, your address or your school on the Internet.',
     },
 }
 
@@ -75,55 +66,39 @@ function FormattedText({ text }: { text: string }) {
 export default function SolarBotPage() {
     const locale = useSiteLocale()
     const t = COPY[locale]
-    const { status, updateFromAnswer } = useSolarBotStatus()
     // The welcome message is not stored: it follows the page language.
     const [conversation, setConversation] = useState<Message[]>([])
     const messages: Message[] = [{ role: 'bot', text: t.welcome, time: t.now }, ...conversation]
     const [input, setInput] = useState('')
-    const [loading, setLoading] = useState(false)
     const [tab, setTab] = useState<'chat' | 'story'>('chat')
-    const [story, setStory] = useState('')
-    const [storySources, setStorySources] = useState<PublicSolarBotSource[]>([])
-    const [storyDegraded, setStoryDegraded] = useState(false)
-    const [storyLoading, setStoryLoading] = useState(false)
-    const [selectedTheme, setSelectedTheme] = useState(0)
+    const [storyIndex, setStoryIndex] = useState(0)
+    const story = SOLARBOT_STORIES[storyIndex]
     const messagesRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        if (conversation.length === 0 && !loading) return
+        if (conversation.length === 0) return
         const panel = messagesRef.current
-        panel?.scrollTo({ top: panel.scrollHeight, behavior: 'smooth' })
-    }, [conversation, loading])
+        // Show the question and the start of its answer: a long answer is read from the top.
+        const question = panel?.children[conversation.length - 1]
+        if (panel && question) panel.scrollBy({ top: question.getBoundingClientRect().top - panel.getBoundingClientRect().top - 16, behavior: 'smooth' })
+    }, [conversation])
 
-    const sendMessage = async (text?: string) => {
-        const q = (text || input).trim()
-        if (!q || loading) return
+    const sendMessage = (text?: string) => {
+        const question = (text || input).trim()
+        if (!question) return
         setInput('')
-        const now = new Date().toLocaleTimeString(t.time, { hour: '2-digit', minute: '2-digit' })
-        const userMsg: Message = { role: 'user', text: q, time: now }
-        setConversation(prev => [...prev, userMsg])
-        setLoading(true)
-        const answer = await askSolarBot(q, conversation, locale)
-        updateFromAnswer(answer.status)
-        setConversation(prev => [...prev, { role: 'bot', text: answer.text, sources: answer.sources, degraded: answer.degraded, time: new Date().toLocaleTimeString(t.time, { hour: '2-digit', minute: '2-digit' }) }])
-        setLoading(false)
-    }
-
-    const generateStory = async () => {
-        setStoryLoading(true)
-        const answer = await askSolarBot(t.stories[selectedTheme].prompt, [], locale, 'story')
-        updateFromAnswer(answer.status)
-        setStory(answer.text)
-        setStorySources(answer.sources)
-        setStoryDegraded(answer.degraded)
-        setStoryLoading(false)
+        const time = new Date().toLocaleTimeString(t.time, { hour: '2-digit', minute: '2-digit' })
+        const answer = answerSolarBot(question, locale)
+        setConversation(prev => [...prev, { role: 'user', text: question, time }, { role: 'bot', text: answer.text, sources: answer.sources, time }])
+        // The full list sits below the conversation: bring the answer back into view.
+        messagesRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
     }
 
     return (
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem', maxWidth: 860 }}>
             <div className="page-header motion-enter">
                 <div className="badge solarbot-hero-status" style={{ background: 'rgba(142, 197, 255, 0.12)', color: 'var(--nebula)', borderColor: 'rgba(142, 197, 255, 0.25)' }}>
-                    <SpaceIcon name="robot" size={18} className="inline-icon" /> <SolarBotStatus status={status} />
+                    <SpaceIcon name="robot" size={18} className="inline-icon" /> {t.badge}
                 </div>
                 <h1 className="page-title">SolarBot</h1>
                 <p className="page-subtitle">{t.subtitle}</p>
@@ -148,8 +123,8 @@ export default function SolarBotPage() {
                     <div className="motion-enter" key="chat">
                         {/* Quick questions */}
                         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '1.5rem' }}>
-                            {t.quick.map(q => (
-                                <button key={q} onClick={() => sendMessage(q)} disabled={loading} style={{
+                            {QUICK_TOPICS.map(id => questionOf(id, locale)).map(q => (
+                                <button key={q} onClick={() => sendMessage(q)} style={{
                                     padding: '0.4rem 0.875rem', borderRadius: 999, fontSize: '0.78rem', cursor: 'pointer',
                                     background: 'var(--card-2)', color: 'var(--nebula)',
                                     border: '1px solid var(--orbit)', fontWeight: 500,
@@ -161,7 +136,7 @@ export default function SolarBotPage() {
                         {/* Chat window */}
                         <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
                             {/* Messages */}
-                            <div ref={messagesRef} aria-live="polite" aria-busy={loading} style={{ height: 420, overflowY: 'auto', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                            <div ref={messagesRef} aria-live="polite" style={{ height: 420, overflowY: 'auto', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                                 {messages.map((msg, i) => (
                                     <div className="motion-enter" key={i} style={{ display: 'flex', flexDirection: msg.role === 'user' ? 'row-reverse' : 'row', gap: '0.75rem', alignItems: msg.role === 'user' ? 'flex-end' : 'flex-start' }}>
                                         <div style={{
@@ -179,24 +154,11 @@ export default function SolarBotPage() {
                                                 border: msg.role === 'bot' ? '1px solid rgba(255,255,255,0.07)' : 'none',
                                                 color: 'var(--text)', fontSize: '0.88rem', lineHeight: 1.7,
                                             }}><FormattedText text={msg.text} /></div>
-                                            {msg.role === 'bot' && <SolarBotReliabilityNote degraded={msg.degraded} />}
                                             {msg.role === 'bot' && <SolarBotSourceLinks sources={msg.sources} />}
                                             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem', textAlign: msg.role === 'user' ? 'right' : 'left' }}>{msg.time}</div>
                                         </div>
                                     </div>
                                 ))}
-                                {loading && (
-                                    <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-end' }}>
-                                        <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--sun)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><SpaceIcon name="robot" size={18} className="inline-icon" /></div>
-                                        <div style={{ padding: '0.875rem 1rem', borderRadius: '1rem 1rem 1rem 0', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.07)' }}>
-                                            <div style={{ display: 'flex', gap: 4 }}>
-                                                {[0, 1, 2].map(i => (
-                                                    <span key={i} style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--sun)', display: 'inline-block', animation: `bounce 1s ${i * 0.15}s infinite` }} />
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
                             </div>
 
                             {/* Input */}
@@ -207,19 +169,18 @@ export default function SolarBotPage() {
                                     onChange={e => setInput(e.target.value)}
                                     onKeyDown={e => e.key === 'Enter' && !e.shiftKey && sendMessage()}
                                     placeholder={t.placeholder}
-                                    maxLength={1000}
-                                    disabled={loading}
+                                    maxLength={300}
                                     style={{
                                         flex: 1, padding: '0.75rem 1rem', borderRadius: 12, fontSize: '0.9rem',
                                         background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
                                         color: 'var(--text)', outline: 'none',
                                     }}
                                 />
-                                <button aria-label={t.send} onClick={() => sendMessage()} disabled={loading || !input.trim()} style={{
+                                <button aria-label={t.send} onClick={() => sendMessage()} disabled={!input.trim()} style={{
                                     padding: '0.75rem 1.25rem', borderRadius: 12, fontWeight: 700,
                                     background: 'var(--sun)',
                                     color: 'var(--ink)', border: 'none', cursor: 'pointer', fontSize: '1rem',
-                                    opacity: loading || !input.trim() ? 0.5 : 1,
+                                    opacity: !input.trim() ? 0.5 : 1,
                                 }}><SpaceIcon name="rocket" size={18} className="inline-icon" /></button>
                                 {conversation.length > 0 && (
                                     <button aria-label={t.clear} onClick={() => setConversation([])} title={t.clearTitle} style={{
@@ -230,7 +191,19 @@ export default function SolarBotPage() {
                             </div>
                         </div>
 
-                        <style>{`@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }`}</style>
+                        <details className="card solarbot-all-questions">
+                            <summary>{t.all} ({SOLARBOT_TOPICS.length})</summary>
+                            {SOLARBOT_THEMES.map(theme => (
+                                <section key={theme.id}>
+                                    <h2>{theme.label[locale]}</h2>
+                                    <ul>
+                                        {SOLARBOT_TOPICS.filter(topic => topic.theme === theme.id).map(topic => (
+                                            <li key={topic.id}><button type="button" onClick={() => sendMessage(topic.question[locale])}>{topic.question[locale]}</button></li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            ))}
+                        </details>
                     </div>
                 ) : (
                     <div className="motion-enter" key="story">
@@ -239,43 +212,38 @@ export default function SolarBotPage() {
                             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '1.5rem' }}>{t.storiesText}</p>
 
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.75rem', marginBottom: '1.5rem' }}>
-                                {t.stories.map((theme, i) => (
-                                    <button key={theme.label} aria-pressed={selectedTheme === i} onClick={() => setSelectedTheme(i)} style={{
+                                {SOLARBOT_STORIES.map((item, i) => (
+                                    <button key={item.id} aria-pressed={storyIndex === i} onClick={() => setStoryIndex(i)} style={{
                                         padding: '0.875rem', borderRadius: 12, cursor: 'pointer', textAlign: 'center',
-                                        background: selectedTheme === i ? 'linear-gradient(135deg, rgba(142, 197, 255, 0.2), rgba(142, 197, 255, 0.2))' : 'rgba(255,255,255,0.04)',
-                                        border: `1px solid ${selectedTheme === i ? 'rgba(142, 197, 255, 0.4)' : 'rgba(255,255,255,0.07)'}`,
-                                        color: selectedTheme === i ? 'var(--text)' : 'var(--text-muted)', fontWeight: 600, fontSize: '0.82rem',
+                                        background: storyIndex === i ? 'linear-gradient(135deg, rgba(142, 197, 255, 0.2), rgba(142, 197, 255, 0.2))' : 'rgba(255,255,255,0.04)',
+                                        border: `1px solid ${storyIndex === i ? 'rgba(142, 197, 255, 0.4)' : 'rgba(255,255,255,0.07)'}`,
+                                        color: storyIndex === i ? 'var(--text)' : 'var(--text-muted)', fontWeight: 600, fontSize: '0.82rem',
                                     }}>
-                                        <div style={{ marginBottom: '0.3rem' }}><SpaceIcon name={theme.icon as SpaceIconName} size={24} /></div>
-                                        {theme.label}
+                                        <div style={{ marginBottom: '0.3rem' }}><SpaceIcon name={item.icon} size={24} /></div>
+                                        {item.title[locale]}
                                     </button>
                                 ))}
                             </div>
 
-                            <button onClick={generateStory} disabled={storyLoading} className="btn-primary" style={{ width: '100%', justifyContent: 'center', opacity: storyLoading ? 0.7 : 1 }}>
-                                {storyLoading ? t.writing : t.generate}
-                            </button>
-
-                            {story && (
-                                <div className="motion-enter" style={{
-                                    marginTop: '1.5rem', padding: '1.5rem', borderRadius: '1rem',
-                                    background: 'rgba(142, 197, 255, 0.06)', border: '1px solid var(--orbit)',
-                                    borderLeft: '4px solid var(--sun)',
-                                }}>
-                                    <div style={{ color: '#c084fc', fontWeight: 700, fontFamily: 'var(--font-display)', marginBottom: '0.75rem' }}>
-                                        <SpaceIcon name={t.stories[selectedTheme].icon as SpaceIconName} size={18} className="inline-icon" /> {t.stories[selectedTheme].label}
-                                    </div>
-                                    <div style={{ color: 'var(--text-subtle)', lineHeight: 1.85, fontSize: '0.9rem' }}><FormattedText text={story} /></div>
-                                    <SolarBotReliabilityNote degraded={storyDegraded} />
-                                    <SolarBotSourceLinks sources={storySources} />
-                                </div>
-                            )}
+                            <article className="motion-enter" key={story.id} style={{
+                                padding: '1.5rem', borderRadius: '1rem',
+                                background: 'rgba(142, 197, 255, 0.06)', border: '1px solid var(--orbit)',
+                                borderLeft: '4px solid var(--sun)',
+                            }}>
+                                <h3 style={{ color: '#c084fc', fontWeight: 700, fontFamily: 'var(--font-display)', marginBottom: '0.5rem' }}>
+                                    <SpaceIcon name={story.icon} size={18} className="inline-icon" /> {story.title[locale]}
+                                </h3>
+                                <p className="badge" style={{ marginBottom: '1rem' }}>{t.kind[story.kind]}</p>
+                                <div style={{ color: 'var(--text-subtle)', lineHeight: 1.85, fontSize: '0.95rem' }}><FormattedText text={story.text[locale]} /></div>
+                                <p style={{ marginTop: '1.25rem', color: 'var(--text)', lineHeight: 1.7, fontSize: '0.9rem' }}><strong>{t.truth}</strong> {story.truth[locale]}</p>
+                                <SolarBotSourceLinks sources={story.sources.map(id => SOLARBOT_SOURCES[id])} />
+                            </article>
                         </div>
                     </div>
                 )}
             </>
 
-            {/* API key note */}
+            {/* Privacy note */}
             <div style={{
                 marginTop: '1.5rem', padding: '1rem 1.25rem', borderRadius: '0.875rem',
                 background: 'rgba(142, 197, 255, 0.06)', border: '1px solid rgba(142, 197, 255, 0.15)',

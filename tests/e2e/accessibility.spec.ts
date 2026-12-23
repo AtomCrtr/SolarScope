@@ -308,30 +308,51 @@ test('English pages live under /en with their own address and language', async (
   await expect(page.locator('.locale-switcher a[hreflang="en"]').first()).toHaveAttribute('href', '/en/soleil')
 })
 
-test('SolarBot displays the official sources returned with an answer', async ({ page }) => {
-  await page.route('**/api/gemini', route => route.fulfill({ json: {
-    text: 'Les étoiles produisent leur lumière grâce à la fusion nucléaire.',
-    sources: [{ id: 'nasa-stars', label: 'NASA Science — Stars', href: 'https://science.nasa.gov/universe/stars/', organization: 'NASA' }],
-  } }))
-  await page.goto('/solarbot', { waitUntil: 'domcontentloaded' })
-  await page.getByRole('textbox', { name: 'Question pour SolarBot' }).fill('Pourquoi les étoiles brillent-elles ?')
+test('SolarBot answers on the device, with its official sources', async ({ page }) => {
+  await page.goto('/solarbot', { waitUntil: 'networkidle' })
+  const question = 'Pourquoi les étoiles brillent-elles zorglub ?'
+  const leaks: string[] = []
+  page.on('request', request => {
+    if (request.method() !== 'GET' || decodeURIComponent(request.url()).includes('zorglub')) leaks.push(request.url())
+  })
+  await page.getByRole('textbox', { name: 'Question pour SolarBot' }).fill(question)
   await page.getByRole('button', { name: 'Envoyer la question' }).click()
 
+  await expect(page.getByText('fusion nucléaire', { exact: true })).toBeVisible()
   const source = page.getByRole('link', { name: /NASA Science — Stars/ })
-  await expect(source).toBeVisible()
   await expect(source).toHaveAttribute('href', 'https://science.nasa.gov/universe/stars/')
+  await page.waitForTimeout(500)
+  expect(leaks).toEqual([])
 })
 
-test('SolarBot hides the floating duplicate and reports its real runtime mode', async ({ page }) => {
-  await page.route('**/api/health', route => route.fulfill({ status: 503, json: {
-    status: 'degraded',
-    sources: { gemini: false },
-    features: { solarBot: 'fallback' },
-  } }))
+test('SolarBot admits what it does not know and lists every question it can answer', async ({ page }) => {
+  await page.goto('/solarbot', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('textbox', { name: 'Question pour SolarBot' }).fill('Quelle est la capitale de la France ?')
+  await page.getByRole('button', { name: 'Envoyer la question' }).click()
+  await expect(page.getByText('pas de réponse préparée', { exact: true })).toBeVisible()
 
+  await page.getByText(/^Voir toutes les questions/).click()
+  const list = page.locator('.solarbot-all-questions')
+  await list.getByRole('button', { name: 'C’est quoi, un trou noir ?' }).click()
+  await list.getByRole('button', { name: 'Pourquoi le ciel est-il bleu ?' }).click()
+  // The start of a long answer must be on screen, not only its end.
+  await expect(page.getByText(/La lumière du Soleil paraît blanche/)).toBeInViewport()
+  await expect(page.getByText('bleu est dispersé', { exact: true })).toBeInViewport()
+})
+
+test('SolarBot stories say what is true and what is made up', async ({ page }) => {
+  await page.goto('/solarbot', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Histoires', exact: true }).click()
+  await expect(page.getByText('Histoire vraie', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Rencontre extraterrestre' }).click()
+  await expect(page.getByText('Histoire inventée', { exact: true })).toBeVisible()
+  await expect(page.getByText(/Cette histoire est entièrement inventée/)).toBeVisible()
+})
+
+test('SolarBot hides the floating duplicate and works from any page', async ({ page }) => {
   await page.goto('/solarbot', { waitUntil: 'domcontentloaded' })
   await expect(page.locator('.solarbot-launcher')).toHaveCount(0)
-  await expect(page.getByText('Mode de secours', { exact: true })).toBeVisible()
+  await expect(page.getByText('Réponses préparées, sans IA', { exact: true })).toBeVisible()
   expect(await page.evaluate(() => window.scrollY)).toBeLessThan(10)
 
   await page.goto('/mars', { waitUntil: 'domcontentloaded' })
@@ -342,7 +363,9 @@ test('SolarBot hides the floating duplicate and reports its real runtime mode', 
     return
   }
   await page.getByRole('button', { name: 'Ouvrir SolarBot' }).click()
-  await expect(page.getByText('Mode de secours', { exact: true })).toBeVisible()
+  const dialog = page.getByRole('dialog', { name: 'Discussion avec SolarBot' })
+  await dialog.getByRole('button', { name: 'Vie sur Mars ?' }).click()
+  await expect(dialog.getByText('jamais trouvé', { exact: true })).toBeInViewport()
 })
 
 test('space-weather charts explicitly identify cached NOAA values', async ({ page }) => {

@@ -8,16 +8,16 @@ SolarScope utilise l’App Router de Next.js. Les dossiers de `src/app/` corresp
 src/
 ├── app/                 # Pages, layouts et routes API Next.js
 ├── components/
-│   ├── assistant/       # SolarBot et ses interactions
+│   ├── assistant/       # Interface de SolarBot (sans IA ni appel réseau)
 │   ├── layout/          # Navigation, pied de page, thème et décor global
 │   ├── learning/        # Guides, missions, passeport et données pédagogiques
 │   └── space/           # Visualisations 2D/3D et tableaux de bord spatiaux
 └── lib/
     ├── client/          # État conservé uniquement dans le navigateur
     ├── config/          # Paramètres communs du site et métadonnées
-    ├── content/         # Contenus pédagogiques et ressources associées
+    ├── content/         # Contenus pédagogiques, réponses préparées de SolarBot et ressources associées
     ├── data/            # Données astronomiques normalisées
-    └── security/        # Validation des requêtes, limitation et sûreté SolarBot
+    └── security/        # Limitation des requêtes et sûreté SolarBot
 ```
 
 ## Qualité et opérations
