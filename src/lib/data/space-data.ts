@@ -471,10 +471,10 @@ export async function getSolarFlares(): Promise<SolarFlare[]> {
   const end = new Date()
   const start = new Date(end.getTime() - 30 * 86_400_000)
   const date = (value: Date) => value.toISOString().slice(0, 10)
-  const upstream = new URL('https://api.nasa.gov/DONKI/FLR')
+  // NASA moved DONKI here on September 30, 2026; api.nasa.gov/DONKI now answers 404.
+  const upstream = new URL('https://ccmc.gsfc.nasa.gov/DONKI-API/get/FLR')
   upstream.searchParams.set('startDate', date(start))
   upstream.searchParams.set('endDate', date(end))
-  upstream.searchParams.set('api_key', NASA_API_KEY)
 
   const payload = await fetchJson(upstream, 3_600, 'space-flares')
   return recordArray(payload)
@@ -512,7 +512,7 @@ const NAMED_ENTITIES: Record<string, string> = {
 }
 
 // Single pass, so "&amp;lt;" becomes "&lt;" and is not decoded twice.
-function decodeEntities(value: string): string {
+export function decodeEntities(value: string): string {
   return value.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, entity: string) => {
     if (entity.startsWith('#')) {
       const codePoint = entity[1].toLowerCase() === 'x'
@@ -610,8 +610,4 @@ export async function getNasaNews(): Promise<{ articles: NewsArticle[]; updatedA
   const groups = results.flatMap(result => result.status === 'fulfilled' ? [result.value] : [])
   if (!groups.length) throw new Error('NASA news feeds unavailable')
   return { articles: mergeNewsArticles(groups), updatedAt: new Date().toISOString() }
-}
-
-export function getNasaApiKey(): string {
-  return NASA_API_KEY
 }

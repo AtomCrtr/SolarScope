@@ -6,6 +6,7 @@ import { ENGLISH_LEARNING_TOPICS } from '@/lib/content/learning-content.en'
 import MissionStamp from '@/components/learning/MissionStamp'
 import { useSiteLocale } from '@/components/layout/LanguageToggle'
 import SpaceIcon, { type SpaceIconName } from '@/components/ui/SpaceIcon'
+import { setReadingLevel, useReadingLevel } from '@/lib/client/reading-level'
 import { frenchNonBreakingSpaces } from '@/lib/content/typography'
 
 type KidsGuideProps = {
@@ -24,8 +25,10 @@ export default function KidsGuide({ topic }: KidsGuideProps) {
   const locale = useSiteLocale()
   const lesson = locale === 'en' ? ENGLISH_LEARNING_TOPICS[topic] : LEARNING_TOPICS[topic]
   const [speaking, setSpeaking] = useState(false)
-  const [juniorMode, setJuniorMode] = useState(false)
-  const [activeSection, setActiveSection] = useState<GuideSection | null>('remember')
+  const juniorMode = useReadingLevel() === 'junior'
+  const [openSection, setActiveSection] = useState<GuideSection | null>('remember')
+  // The simple version has no « useful words » step.
+  const activeSection = juniorMode && openSection === 'words' ? 'remember' : openSection
   const titleId = `kids-guide-${topic}`
   const visibleTakeaways = juniorMode ? lesson.takeaways.slice(0, 2) : lesson.takeaways
   const structuredData = useMemo(() => JSON.stringify({
@@ -73,18 +76,6 @@ export default function KidsGuide({ topic }: KidsGuideProps) {
     }
   }
 
-  const toggleJuniorMode = () => {
-    setJuniorMode(value => !value)
-    if (!juniorMode && activeSection === 'words') {
-      setActiveSection('remember')
-      try {
-        localStorage.setItem(`solarscope:guide:${topic}:section`, 'remember')
-      } catch {
-        // The guide still works when browser storage is disabled.
-      }
-    }
-  }
-
   const toggleSpeech = () => {
     if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return
     if (speaking) {
@@ -113,7 +104,7 @@ export default function KidsGuide({ topic }: KidsGuideProps) {
           <h2 id={titleId}>{locale === 'en' ? lesson.question : frenchNonBreakingSpaces(lesson.question)}</h2>
         </div>
         <div className="kids-guide-actions">
-          <button type="button" className="kids-mode-button" aria-pressed={juniorMode} onClick={toggleJuniorMode}>
+          <button type="button" className="kids-mode-button" aria-pressed={juniorMode} onClick={() => setReadingLevel(juniorMode ? 'full' : 'junior')}>
             <SpaceIcon name={juniorMode ? 'rocket' : 'child'} size={18} />
             {juniorMode ? (locale === 'en' ? 'Full version' : 'Version complète') : (locale === 'en' ? 'Ages 6–8' : 'Mode 6–8 ans')}
           </button>

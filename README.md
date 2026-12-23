@@ -135,7 +135,9 @@ Lorsqu’une source distante ne répond pas, SolarScope affiche soit la dernièr
 
 | Source | Utilisation principale |
 |:---|:---|
-| [NASA Open APIs](https://api.nasa.gov/) | APOD, astéroïdes proches et événements DONKI |
+| [NASA Open APIs](https://api.nasa.gov/) | Astéroïdes proches |
+| [NASA — APOD](https://apod.nasa.gov/) | Photo astronomique du jour |
+| [NASA CCMC — DONKI](https://ccmc.gsfc.nasa.gov/DONKI/) | Éruptions solaires des 30 derniers jours |
 | [NASA Images](https://images.nasa.gov/) | Galerie d’images du télescope James-Webb |
 | [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/) | Nombre et catalogue d’exoplanètes confirmées |
 | [NASA Open Data — Meteorite Landings](https://data.nasa.gov/dataset/meteorite-landings) | Météorites trouvées près de chez soi (lu à la demande, sans copie permanente) |
