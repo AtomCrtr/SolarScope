@@ -12,7 +12,7 @@ const SpaceXSection = dynamic(() => import('@/components/space/SpaceXSection'), 
 
 type Text = Record<SiteLocale, string>
 type MissionType = 'satellite' | 'crewed' | 'probe' | 'telescope' | 'rover' | 'station'
-type MissionStatus = 'active' | 'ended'
+type MissionStatus = 'active' | 'ended' | 'upcoming'
 
 const MISSIONS: Array<{ name: Text; year: number; country: Text; type: MissionType; status: MissionStatus; icon: SpaceIconName; description: Text; fun: Text }> = [
     { name: { fr: 'Spoutnik 1', en: 'Sputnik 1' }, year: 1957, country: { fr: 'URSS', en: 'USSR' }, type: 'satellite', status: 'ended', icon: 'signal',
@@ -57,6 +57,10 @@ const MISSIONS: Array<{ name: Text; year: number; country: Text; type: MissionTy
     { name: { fr: 'Artemis II', en: 'Artemis II' }, year: 2026, country: { fr: 'USA/CSA', en: 'USA/CSA' }, type: 'crewed', status: 'ended', icon: 'rocket',
       description: { fr: 'Le premier vol habité du programme Artemis. Orion a emmené quatre astronautes autour de la Lune du 1er au 10 avril 2026.', en: 'The first crewed flight of the Artemis programme. Orion took four astronauts around the Moon from 1 to 10 April 2026.' },
       fun: { fr: 'L’équipage a battu le record de distance d’Apollo 13 avant de revenir dans l’océan Pacifique.', en: 'The crew beat Apollo 13’s distance record before splashing down in the Pacific Ocean.' } },
+    // Source: https://www.nasa.gov/mission/artemis-iii/ (checked on 23 December 2026).
+    { name: { fr: 'Artemis III', en: 'Artemis III' }, year: 2027, country: { fr: 'USA/ESA', en: 'USA/ESA' }, type: 'crewed', status: 'upcoming', icon: 'rocket',
+      description: { fr: 'Une grande répétition avant de se poser sur la Lune. Quatre astronautes resteront autour de la Terre et accrocheront leur vaisseau Orion à deux atterrisseurs lunaires d’essai.', en: 'A big rehearsal before landing on the Moon. Four astronauts will stay in orbit around Earth and dock their Orion spacecraft with two test Moon landers.' },
+      fun: { fr: 'Un astronaute européen fait partie de l’équipage : l’Italien Luca Parmitano.', en: 'A European astronaut is part of the crew: Luca Parmitano, from Italy.' } },
 ]
 
 interface UpcomingLaunch {
@@ -94,7 +98,7 @@ const COPY = {
         launches: 'Prochains lancements', launchesSource: 'Données en direct fournies par The Space Devs', loadingLaunches: 'Chargement des prochains lancements', noLaunch: 'Aucun lancement disponible pour le moment.',
         launchList: 'Prochains lancements, liste défilante', imminent: 'Imminent', inDays: (n: number) => `Dans ${n} j`, next: 'Prochain', launchPage: 'Fiche du lancement ↗', launchLabel: (name: string) => `Fiche du lancement ${name} (nouvel onglet)`,
         timeline: 'Frise chronologique', timelineLabel: 'Frise chronologique défilante des missions spatiales',
-        all: 'Toutes', active: 'En cours', ended: 'Terminées', activeTag: 'En cours', endedTag: 'Terminée', count: (n: number) => `${n} mission${n > 1 ? 's' : ''}`, date: 'fr-FR',
+        all: 'Toutes', active: 'En cours', ended: 'Terminées', upcoming: 'À venir', activeTag: 'En cours', endedTag: 'Terminée', upcomingTag: 'À venir', count: (n: number) => `${n} mission${n > 1 ? 's' : ''}`, date: 'fr-FR',
     },
     en: {
         badge: 'SPACE EXPLORATION', title: 'Space missions', subtitle: 'From Sputnik to Artemis: almost 70 years of human adventures in space!',
@@ -104,7 +108,7 @@ const COPY = {
         launches: 'Upcoming launches', launchesSource: 'Live data provided by The Space Devs', loadingLaunches: 'Loading upcoming launches', noLaunch: 'No launch available right now.',
         launchList: 'Upcoming launches, scrolling list', imminent: 'Imminent', inDays: (n: number) => `In ${n} day${n === 1 ? '' : 's'}`, next: 'Next', launchPage: 'Launch details ↗', launchLabel: (name: string) => `Launch details for ${name} (new tab)`,
         timeline: 'Timeline', timelineLabel: 'Scrolling timeline of space missions',
-        all: 'All', active: 'Ongoing', ended: 'Ended', activeTag: 'Ongoing', endedTag: 'Ended', count: (n: number) => `${n} mission${n === 1 ? '' : 's'}`, date: 'en-GB',
+        all: 'All', active: 'Ongoing', ended: 'Ended', upcoming: 'Coming up', activeTag: 'Ongoing', endedTag: 'Ended', upcomingTag: 'Coming up', count: (n: number) => `${n} mission${n === 1 ? '' : 's'}`, date: 'en-GB',
     },
 }
 
@@ -185,16 +189,16 @@ export default function MissionsPage() {
                                     {l.image && <img src={l.image} alt="" loading="lazy" decoding="async" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.08 }} />}
                                     <div style={{ position: 'relative' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
-                                            <span style={{ fontSize: '0.68rem', fontWeight: 700, padding: '2px 7px', borderRadius: 99, background: 'rgba(142, 197, 255, 0.15)', color: 'var(--nebula)', border: '1px solid rgba(142, 197, 255, 0.2)' }}>
+                                            <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '2px 7px', borderRadius: 99, background: 'rgba(142, 197, 255, 0.15)', color: 'var(--nebula)', border: '1px solid rgba(142, 197, 255, 0.2)' }}>
                                                 {daysUntil <= 0 ? t.imminent : t.inDays(daysUntil)}
                                             </span>
-                                            {i === 0 && <span style={{ fontSize: '0.65rem', color: '#10b981', fontWeight: 700 }}>{t.next}</span>}
+                                            {i === 0 && <span style={{ fontSize: '0.75rem', color: '#10b981', fontWeight: 700 }}>{t.next}</span>}
                                         </div>
                                         <h3 lang="en" style={{ color: 'var(--text)', fontSize: '0.85rem', fontWeight: 700, fontFamily: 'var(--font-display)', marginBottom: '0.25rem', lineHeight: 1.3 }}>{l.name}</h3>
-                                        <p style={{ color: 'var(--text-muted)', fontSize: '0.7rem', marginBottom: '0.375rem' }}>{l.rocket}</p>
+                                        <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginBottom: '0.375rem' }}>{l.rocket}</p>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                            <span style={{ color: 'var(--text-muted)', fontSize: '0.68rem' }}>{l.agency.length > 28 ? l.agency.slice(0, 28) + '…' : l.agency}</span>
-                                            <span style={{ color: 'var(--text-muted)', fontSize: '0.67rem' }}>{d.toLocaleDateString(t.date, { day: 'numeric', month: 'short' })}</span>
+                                            <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>{l.agency.length > 28 ? l.agency.slice(0, 28) + '…' : l.agency}</span>
+                                            <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>{d.toLocaleDateString(t.date, { day: 'numeric', month: 'short' })}</span>
                                         </div>
                                         {l.url && <a href={l.url} target="_blank" rel="noopener noreferrer" className="touch-link touch-link-compact" style={{ display: 'inline-flex', marginTop: '0.35rem', color: 'var(--star)', fontSize: '0.75rem', fontWeight: 700, textDecoration: 'none' }} aria-label={t.launchLabel(l.name)}>{t.launchPage}</a>}
                                     </div>
@@ -208,11 +212,11 @@ export default function MissionsPage() {
             <div className="card" style={{ padding: '1.5rem', marginBottom: '2rem' }}>
                 <h2 className="section-title" style={{ color: 'var(--text)' }}>{t.timeline}</h2>
                 <div style={{ overflowX: 'auto', paddingBottom: '0.5rem' }} tabIndex={0} role="region" aria-label={t.timelineLabel}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 0, minWidth: 700, position: 'relative' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 0, minWidth: 1120, position: 'relative' }}>
                         <div style={{ position: 'absolute', height: 2, background: 'rgba(255,255,255,0.1)', left: 0, right: 0, top: '50%', transform: 'translateY(-50%)', zIndex: 0 }} />
                         {MISSIONS.map(m => (
                             <div key={m.name.fr} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', zIndex: 1 }}>
-                                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginBottom: '0.25rem', whiteSpace: 'nowrap' }}>{m.year}</div>
+                                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.25rem', whiteSpace: 'nowrap' }}>{m.year}</div>
                                 <div title={m.name[locale]} style={{
                                     width: 32, height: 32, borderRadius: '50%',
                                     background: m.status === 'active' ? `linear-gradient(135deg, ${TYPE_COLORS[m.type]}, ${TYPE_COLORS[m.type]}80)` : 'rgba(255,255,255,0.1)',
@@ -223,7 +227,7 @@ export default function MissionsPage() {
                                 }}>
                                     <SpaceIcon name={m.icon} size={16} />
                                 </div>
-                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', marginTop: '0.25rem', textAlign: 'center', whiteSpace: 'nowrap', maxWidth: 50, overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.name[locale].split(' ')[0]}</div>
+                                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem', textAlign: 'center', whiteSpace: 'nowrap' }}>{m.name[locale].split(/ [/(]/)[0]}</div>
                             </div>
                         ))}
                     </div>
@@ -232,7 +236,7 @@ export default function MissionsPage() {
                     {ALL_TYPES.map(type => (
                         <div key={type} style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                             <div style={{ width: 10, height: 10, borderRadius: '50%', background: TYPE_COLORS[type] }} />
-                            <span style={{ color: 'var(--text-muted)', fontSize: '0.72rem' }}>{TYPE_LABELS[type][locale]}</span>
+                            <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>{TYPE_LABELS[type][locale]}</span>
                         </div>
                     ))}
                 </div>
@@ -250,8 +254,8 @@ export default function MissionsPage() {
                         }}>{TYPE_LABELS[type][locale]}</button>
                     ))}
                 </div>
-                <div style={{ display: 'flex', gap: '0.375rem' }}>
-                    {(['all', 'active', 'ended'] as const).map(s => (
+                <div style={{ display: 'flex', gap: '0.375rem', flexWrap: 'wrap' }}>
+                    {(['all', 'active', 'upcoming', 'ended'] as const).map(s => (
                         <button key={s} aria-pressed={statusFilter === s} onClick={() => setStatusFilter(s)} style={{
                             padding: '0.35rem 0.75rem', borderRadius: 999, fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer',
                             background: statusFilter === s ? 'rgba(142, 197, 255, 0.15)' : 'rgba(255,255,255,0.04)',
@@ -273,13 +277,13 @@ export default function MissionsPage() {
                                 <h3 style={{ color: 'var(--text)', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1rem' }}>{m.name[locale]}</h3>
                             </div>
                             <div style={{ display: 'flex', gap: '0.375rem', flexShrink: 0 }}>
-                                <span style={{ fontSize: '0.7rem', padding: '2px 8px', borderRadius: 999, background: `${TYPE_COLORS[m.type]}15`, color: TYPE_COLORS[m.type] }}>{TYPE_LABELS[m.type][locale]}</span>
+                                <span style={{ fontSize: '0.75rem', padding: '2px 8px', borderRadius: 999, background: `${TYPE_COLORS[m.type]}15`, color: TYPE_COLORS[m.type] }}>{TYPE_LABELS[m.type][locale]}</span>
                                 {m.status === 'active' ? (
-                                    <span style={{ fontSize: '0.7rem', padding: '2px 8px', borderRadius: 999, background: 'rgba(16,185,129,0.1)', color: '#10b981', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                                    <span style={{ fontSize: '0.75rem', padding: '2px 8px', borderRadius: 999, background: 'rgba(16,185,129,0.1)', color: '#10b981', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                                         <span className="anim-pulse" style={{ width: 6, height: 6, borderRadius: '50%', background: '#10b981', display: 'inline-block' }} /> {t.activeTag}
                                     </span>
                                 ) : (
-                                    <span style={{ fontSize: '0.7rem', padding: '2px 8px', borderRadius: 999, background: 'rgba(100,116,139,0.1)', color: 'var(--text-muted)' }}>{t.endedTag}</span>
+                                    <span style={{ fontSize: '0.75rem', padding: '2px 8px', borderRadius: 999, background: 'rgba(100,116,139,0.1)', color: 'var(--text-muted)' }}>{m.status === 'upcoming' ? t.upcomingTag : t.endedTag}</span>
                                 )}
                             </div>
                         </div>

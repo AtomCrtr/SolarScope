@@ -231,7 +231,7 @@ export const LEARNING_TOPICS: Record<LearningTopicId, LearningTopic> = {
   },
   quiz: {
     label: 'MISSION QUIZ',
-    question: 'Prêt à vérifier ce que tu as compris ?',
+    question: 'Et si tu vérifiais ce que tu as compris ?',
     summary: 'Choisis le niveau qui te convient. Après chaque réponse, lis l’explication : se tromper aide aussi ton cerveau à apprendre et à mieux retenir la prochaine fois.',
     analogy: 'Un quiz est comme un entraînement de sport : chaque essai rend la prochaine réponse plus facile.',
     takeaways: [

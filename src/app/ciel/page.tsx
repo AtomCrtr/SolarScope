@@ -132,7 +132,7 @@ export default function CielPage() {
                         <>
                             <span style={{ color: 'var(--text)', fontWeight: 600, fontSize: '0.85rem' }}>{cityLabel}</span>
                             {lat !== null && lng !== null && (
-                                <span style={{ color: 'var(--text-muted)', fontSize: '0.72rem', marginLeft: '0.5rem' }}>{t.approx(approximateLat, approximateLng)}</span>
+                                <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginLeft: '0.5rem' }}>{t.approx(approximateLat, approximateLng)}</span>
                             )}
                         </>
                     )}

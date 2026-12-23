@@ -10,12 +10,18 @@ export function getGeminiConfig() {
   return { apiKey, model, endpoint }
 }
 
+// Appears in the server logs only: tells a missing key from a refused key or a retired model.
+function reportUnavailable(reason: string) {
+  console.warn(`SolarBot is in fallback mode: ${reason}`)
+}
+
 export async function checkGeminiAvailability() {
   const now = Date.now()
   if (cachedProbe && now - cachedProbe.checkedAt < PROBE_TTL) return cachedProbe.available
 
-  const { apiKey, endpoint } = getGeminiConfig()
+  const { apiKey, model, endpoint } = getGeminiConfig()
   if (!apiKey) {
+    reportUnavailable('GEMINI_API_KEY is missing')
     cachedProbe = { available: false, checkedAt: now }
     return false
   }
@@ -32,9 +38,14 @@ export async function checkGeminiAvailability() {
       cache: 'no-store',
     })
     const available = response.ok
+    if (!available) {
+      const body = await response.json().catch(() => null) as { error?: { status?: string } } | null
+      reportUnavailable(`HTTP ${response.status} ${body?.error?.status ?? ''} for model ${model}`)
+    }
     cachedProbe = { available, checkedAt: now }
     return available
-  } catch {
+  } catch (error) {
+    reportUnavailable(error instanceof Error ? error.name : 'network error')
     cachedProbe = { available: false, checkedAt: now }
     return false
   }

@@ -280,7 +280,7 @@ export default function Navbar() {
                                                                 <div style={{ color: isPageActive ? group.color : 'var(--text)', fontSize: '0.88rem', fontWeight: 700, fontFamily: 'var(--font-display)', lineHeight: 1.2 }}>
                                                                     {page.title}
                                                                 </div>
-                                                                <div style={{ color: 'var(--text-muted)', fontSize: '0.74rem', lineHeight: 1.3, marginTop: 2 }}>
+                                                                <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem', lineHeight: 1.3, marginTop: 2 }}>
                                                                     {page.desc}
                                                                 </div>
                                                             </div>
@@ -395,7 +395,7 @@ export default function Navbar() {
                                                                 <SpaceIcon name={page.icon} size={18} />
                                                                 <div>
                                                                     <div>{page.title}</div>
-                                                                    <div style={{ color: 'var(--text-muted)', fontSize: '0.72rem', fontWeight: 400 }}>{page.desc}</div>
+                                                                    <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 400 }}>{page.desc}</div>
                                                                 </div>
                                                             </Link>
                                                         )

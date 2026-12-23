@@ -9,7 +9,7 @@ import { useDaysSince } from '@/lib/client/use-client-value'
 
 const HOME_COPY = {
   fr: {
-    title: ['Bonjour explorateur !', 'Choisis ta mission', 'et décolle pour l’espace.'],
+    title: ['À toi d’explorer !', 'Choisis ta mission', 'et décolle pour l’espace.'],
     bubble: 'Salut ! Je suis Cosmo, je t’accompagne dans chaque mission.',
     dataBandTitle: 'Le ciel en chiffres', dataBandText: 'Chaque chiffre affiche sa source. Si un service ne répond pas, on le dit.',
     intro: 'Apprends, observe et comprends l’Univers avec des missions courtes, des vraies images et des mots simples.',
