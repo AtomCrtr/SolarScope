@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import SpaceIcon, { type SpaceIconName } from '@/components/ui/SpaceIcon'
 
 import KidsGuide from '@/components/learning/KidsGuide'
+import PageHeader from '@/components/layout/PageHeader'
 import TonightSky from '@/components/space/TonightSky'
 import { useSiteLocale } from '@/components/layout/LanguageToggle'
 
@@ -11,7 +12,7 @@ type Place = { kind: 'found'; name: string } | { kind: 'unknown' } | { kind: 'de
 
 const COPY = {
     fr: {
-        badge: 'CIEL EN DIRECT', title: 'Carte du ciel', subtitle: ['Qu’est-ce qu’on voit ', 'ce soir', ' depuis chez toi ? La Lune, les planètes et les passages de la Station spatiale, calculés pour ta zone.'],
+        title: 'Carte du ciel', subtitle: ['Qu’est-ce qu’on voit ', 'ce soir', ' depuis chez toi ? La Lune, les planètes et les passages de la Station spatiale, calculés pour ta zone.'],
         detecting: 'Détection de ta position…', yourPosition: 'Ta position', parisDefault: 'Paris (par défaut)', parisDenied: 'Paris (par défaut, position refusée)',
         approx: (lat: number | null, lng: number | null) => `zone approximative · ${lat}°, ${lng}°`, now: 'Calculé maintenant', denied: 'Position refusée : Paris est utilisé par défaut', home: 'chez toi',
         moreKicker: 'POUR ALLER PLUS LOIN · CARTE EXTERNE', moreTitle: 'Explore toutes les étoiles et constellations',
@@ -26,7 +27,7 @@ const COPY = {
         ],
     },
     en: {
-        badge: 'LIVE SKY', title: 'Sky map', subtitle: ['What can you see ', 'tonight', ' from where you are? The Moon, the planets and the Space Station passes, worked out for your area.'],
+        title: 'Sky map', subtitle: ['What can you see ', 'tonight', ' from where you are? The Moon, the planets and the Space Station passes, worked out for your area.'],
         detecting: 'Finding your position…', yourPosition: 'Your position', parisDefault: 'Paris (default)', parisDenied: 'Paris (default, position refused)',
         approx: (lat: number | null, lng: number | null) => `approximate area · ${lat}°, ${lng}°`, now: 'Worked out now', denied: 'Position refused: Paris is used instead', home: 'where you are',
         moreKicker: 'GOING FURTHER · EXTERNAL MAP', moreTitle: 'Explore every star and constellation',
@@ -110,15 +111,7 @@ export default function CielPage() {
     return (
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem' }}>
 
-            <div className="page-header motion-enter">
-                <div className="badge" style={{ background: 'rgba(14,165,233,0.12)', color: '#38bdf8', borderColor: 'rgba(14,165,233,0.25)' }}>
-                    <SpaceIcon name="sparkle" size={18} className="inline-icon" /> {t.badge}
-                </div>
-                <h1 className="page-title">{t.title}</h1>
-                <p className="page-subtitle">
-                    {t.subtitle[0]}<strong style={{ color: '#38bdf8' }}>{t.subtitle[1]}</strong>{t.subtitle[2]}
-                </p>
-            </div>
+            <PageHeader title={t.title} subtitle={<>{t.subtitle[0]}<strong>{t.subtitle[1]}</strong>{t.subtitle[2]}</>} patch="ciel" />
 
             <KidsGuide topic="ciel" />
 

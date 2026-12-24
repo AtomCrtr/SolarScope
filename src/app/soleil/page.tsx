@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import SpaceIcon, { type SpaceIconName } from '@/components/ui/SpaceIcon'
 import Image from 'next/image'
 import KidsGuide from '@/components/learning/KidsGuide'
+import PageHeader from '@/components/layout/PageHeader'
 import MetricGrid from '@/components/space/MetricGrid'
 import KpChart from '@/components/space/KpChart'
 import SolarFlareHistory from '@/components/space/SolarFlareHistory'
@@ -57,7 +58,6 @@ const CME_STATS: Array<{ icon: SpaceIconName; label: Text; val: Text; color: str
 
 const COPY = {
     fr: {
-        badge: 'DONNÉES SDO & NOAA — EN DIRECT',
         title: 'Le Soleil',
         subtitle: 'Notre étoile, à 150 millions de km : la source de toute vie sur Terre',
         sdoTitle: 'Images SDO en direct',
@@ -69,7 +69,6 @@ const COPY = {
         history: 'Historique de la météo spatiale',
     },
     en: {
-        badge: 'SDO & NOAA DATA — LIVE',
         title: 'The Sun',
         subtitle: 'Our star, 150 million km away: the source of all life on Earth',
         sdoTitle: 'Live SDO images',
@@ -91,13 +90,7 @@ export default function SoleilPage() {
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem' }}>
 
             {/* ── HEADER ── */}
-            <div className="page-header motion-enter">
-                <div className="badge" style={{ background: 'rgba(245,158,11,0.12)', color: '#fbbf24', borderColor: 'rgba(245,158,11,0.25)' }}>
-                    <SpaceIcon name="satellite" size={18} className="inline-icon" /> {copy.badge}
-                </div>
-                <h1 className="page-title">{copy.title}</h1>
-                <p className="page-subtitle">{copy.subtitle}</p>
-            </div>
+            <PageHeader title={copy.title} subtitle={copy.subtitle} patch="soleil" />
 
             <KidsGuide topic="soleil" />
 

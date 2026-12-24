@@ -4,6 +4,7 @@ import { useState, Suspense } from 'react'
 import SpaceIcon from '@/components/ui/SpaceIcon'
 import dynamic from 'next/dynamic'
 import KidsGuide from '@/components/learning/KidsGuide'
+import PageHeader from '@/components/layout/PageHeader'
 import DataSourceNote from '@/components/learning/DataSourceNote'
 import PlanetExplorer from '@/components/space/PlanetExplorer'
 import { SCIENTIFIC_SOURCES } from '@/lib/data/source-registry'
@@ -29,7 +30,7 @@ type Planet = (typeof PLANETS)[number]
 
 const COPY = {
     fr: {
-        badge: 'SYSTÈME SOLAIRE', title: 'Planètes & Lunes', subtitle: 'Observe, fais tourner et compare les huit mondes qui voyagent autour du Soleil.',
+        title: 'Planètes & Lunes', subtitle: 'Observe, fais tourner et compare les huit mondes qui voyagent autour du Soleil.',
         moreKicker: 'POUR ALLER PLUS LOIN', moreTitle: 'Les chiffres détaillés des planètes', moreText: 'Tu veux comparer davantage ? Choisis une planète ci-dessous pour voir ses données et son modèle en détail.',
         moons: (n: number) => `${n} lune${n > 1 ? 's' : ''}`, noTexture: 'Texture non disponible', drag: 'Faire glisser pour tourner', didYouKnow: 'Le savais-tu ?',
         gravity: 'Gravité', radius: 'Rayon', temp: 'Temp.', density: 'Densité', distance: 'Distance', orbit: 'Orbite', days: 'j', temperature: 'Température', moonsLabel: 'Lunes',
@@ -41,7 +42,7 @@ const COPY = {
         tableTitle: 'Tableau des planètes', tableHead: ['Planète', 'Type', 'Rayon (km)', 'Gravité', 'Temp (K)', 'Densité', 'Dist.', 'Lunes', 'Orbite'], loading: 'Chargement des positions…',
     },
     en: {
-        badge: 'SOLAR SYSTEM', title: 'Planets & Moons', subtitle: 'Look at, spin and compare the eight worlds that travel around the Sun.',
+        title: 'Planets & Moons', subtitle: 'Look at, spin and compare the eight worlds that travel around the Sun.',
         moreKicker: 'GOING FURTHER', moreTitle: 'Detailed planet figures', moreText: 'Want to compare more? Choose a planet below to see its data and its model in detail.',
         moons: (n: number) => `${n} moon${n === 1 ? '' : 's'}`, noTexture: 'Texture not available', drag: 'Drag to spin', didYouKnow: 'Did you know?',
         gravity: 'Gravity', radius: 'Radius', temp: 'Temp.', density: 'Density', distance: 'Distance', orbit: 'Orbit', days: 'd', temperature: 'Temperature', moonsLabel: 'Moons',
@@ -69,11 +70,7 @@ export default function PlanetesPage() {
 
     return (
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem' }}>
-            <div className="page-header motion-enter">
-                <div className="badge"><SpaceIcon name="planet" size={18} className="inline-icon" /> {t.badge}</div>
-                <h1 className="page-title">{t.title}</h1>
-                <p className="page-subtitle">{t.subtitle}</p>
-            </div>
+            <PageHeader title={t.title} subtitle={t.subtitle} patch="planetes" />
 
             <KidsGuide topic="planetes" />
             <DataSourceNote

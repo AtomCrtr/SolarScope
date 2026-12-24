@@ -4,13 +4,14 @@ import { useMemo, useState } from 'react'
 import SpaceIcon, { type SpaceIconName } from '@/components/ui/SpaceIcon'
 
 import KidsGuide from '@/components/learning/KidsGuide'
+import PageHeader from '@/components/layout/PageHeader'
 import MetricGrid from '@/components/space/MetricGrid'
 import MeteoritesNearMe from '@/components/space/MeteoritesNearMe'
 import { useSiteLocale } from '@/components/layout/LanguageToggle'
 
 const COPY = {
     fr: {
-        badge: 'ARCHIVE NASA · METEORITICAL SOCIETY', title: 'Carte des météorites', subtitle: 'Chaque point montre une pierre venue de l’espace et retrouvée sur Terre.',
+        title: 'Carte des météorites', subtitle: 'Chaque point montre une pierre venue de l’espace et retrouvée sur Terre.',
         mapKicker: 'CARTE PÉDAGOGIQUE', statsTitle: 'Les météorites de la carte', sample: 'Échantillon pédagogique', statsLabel: 'Chiffres clés des météorites',
         located: 'Météorites localisées', heaviest: (name: string) => `La plus lourde (${name})`, unknown: 'inconnue', continents: '6 continents', zones: 'Zones de découverte', years: 'Années de données',
         filterLabel: 'Filtrer la carte par classe de météorite', filter: 'Filtrer la carte', all: 'Toutes', results: (n: string) => `${n} résultats`,
@@ -27,7 +28,7 @@ const COPY = {
         ],
     },
     en: {
-        badge: 'NASA ARCHIVE · METEORITICAL SOCIETY', title: 'Meteorite map', subtitle: 'Each dot shows a stone that came from space and was found on Earth.',
+        title: 'Meteorite map', subtitle: 'Each dot shows a stone that came from space and was found on Earth.',
         mapKicker: 'LEARNING MAP', statsTitle: 'The meteorites on the map', sample: 'Teaching sample', statsLabel: 'Key figures about meteorites',
         located: 'Located meteorites', heaviest: (name: string) => `The heaviest (${name})`, unknown: 'unknown', continents: '6 continents', zones: 'Where they were found', years: 'Years of records',
         filterLabel: 'Filter the map by meteorite class', filter: 'Filter the map', all: 'All', results: (n: string) => `${n} results`,
@@ -212,13 +213,7 @@ export default function MeteoritesPage() {
     return (
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem' }}>
 
-            <div className="page-header motion-enter">
-                <div className="badge" style={{ background: 'rgba(249,115,22,0.12)', color: '#fb923c', borderColor: 'rgba(249,115,22,0.25)' }}>
-                    {t.badge}
-                </div>
-                <h1 className="page-title">{t.title}</h1>
-                <p className="page-subtitle">{t.subtitle}</p>
-            </div>
+            <PageHeader title={t.title} subtitle={t.subtitle} patch="meteorites" />
 
             <KidsGuide topic="meteorites" />
 

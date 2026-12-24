@@ -1,12 +1,13 @@
 import Image from 'next/image'
 import KidsGuide from '@/components/learning/KidsGuide'
+import PageHeader from '@/components/layout/PageHeader'
 import SpaceIcon from '@/components/ui/SpaceIcon'
 import { getApodWithFallback, type ApodEntry } from '@/lib/data/apod'
 import type { SiteLocale } from '@/lib/i18n/paths'
 
 const COPY = {
-    fr: { badge: 'NASA APOD — CHAQUE JOUR', title: 'Photo du Jour', subtitle: 'Observe une image choisie par la NASA, puis découvre ce qu’elle raconte.', down: 'NASA APOD ne répond pas actuellement.', fallback: (date: string) => `SolarScope affiche la dernière photo de référence conservée, datée du ${date}.`, video: 'Voir la vidéo APOD sur son site d’origine ↗', today: 'IMAGE DU JOUR', watch: '▶ Voir la vidéo', open: 'Voir sur NASA.gov', gallery: 'Galerie récente', english: 'Texte de la NASA, en anglais.', dateLocale: 'fr-FR' },
-    en: { badge: 'NASA APOD — EVERY DAY', title: 'Picture of the Day', subtitle: 'Look at a picture chosen by NASA, then find out what it tells us.', down: 'NASA APOD is not answering right now.', fallback: (date: string) => `SolarScope shows the last reference picture it kept, dated ${date}.`, video: 'Watch the APOD video on its original site ↗', today: 'PICTURE OF THE DAY', watch: '▶ Watch the video', open: 'See it on NASA.gov', gallery: 'Recent gallery', english: '', dateLocale: 'en-GB' },
+    fr: { title: 'Photo du Jour', subtitle: 'Observe une image choisie par la NASA, puis découvre ce qu’elle raconte.', down: 'NASA APOD ne répond pas actuellement.', fallback: (date: string) => `SolarScope affiche la dernière photo de référence conservée, datée du ${date}.`, video: 'Voir la vidéo APOD sur son site d’origine ↗', today: 'IMAGE DU JOUR', watch: '▶ Voir la vidéo', open: 'Voir sur NASA.gov', gallery: 'Galerie récente', english: 'Texte de la NASA, en anglais.', dateLocale: 'fr-FR' },
+    en: { title: 'Picture of the Day', subtitle: 'Look at a picture chosen by NASA, then find out what it tells us.', down: 'NASA APOD is not answering right now.', fallback: (date: string) => `SolarScope shows the last reference picture it kept, dated ${date}.`, video: 'Watch the APOD video on its original site ↗', today: 'PICTURE OF THE DAY', watch: '▶ Watch the video', open: 'See it on NASA.gov', gallery: 'Recent gallery', english: '', dateLocale: 'en-GB' },
 }
 
 export default async function ApodContent({ locale }: { locale: SiteLocale }) {
@@ -17,13 +18,7 @@ export default async function ApodContent({ locale }: { locale: SiteLocale }) {
 
     return (
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem' }}>
-            <div className="page-header">
-                <div className="badge" style={{ background: 'rgba(6,182,212,0.12)', color: '#22d3ee', borderColor: 'rgba(6,182,212,0.25)' }}>
-                    <SpaceIcon name="camera" size={18} className="inline-icon" /> {copy.badge}
-                </div>
-                <h1 className="page-title">{copy.title}</h1>
-                <p className="page-subtitle">{copy.subtitle}</p>
-            </div>
+            <PageHeader title={copy.title} subtitle={copy.subtitle} patch="photo-du-jour" />
 
             <KidsGuide topic="photo-du-jour" />
 

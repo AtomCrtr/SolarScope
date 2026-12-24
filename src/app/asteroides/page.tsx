@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import SpaceIcon from '@/components/ui/SpaceIcon'
 
 import KidsGuide from '@/components/learning/KidsGuide'
+import PageHeader from '@/components/layout/PageHeader'
 import MetricGrid from '@/components/space/MetricGrid'
 import { useSiteLocale } from '@/components/layout/LanguageToggle'
 
@@ -57,7 +58,7 @@ const LINKS: Array<{ label: string; url: string; desc: Text }> = [
 
 const COPY = {
     fr: {
-        badge: 'DÉFENSE PLANÉTAIRE', title: 'Astéroïdes', subtitle: 'Découvre les roches spatiales que la NASA surveille près de notre planète.',
+        title: 'Astéroïdes', subtitle: 'Découvre les roches spatiales que la NASA surveille près de notre planète.',
         whatTitle: 'C’est quoi un astéroïde ?',
         what1: ['Un astéroïde, c’est un ', 'gros rocher qui voyage dans l’espace', ' ! La plupart se trouvent entre Mars et Jupiter, dans la « ceinture d’astéroïdes », mais certains passent parfois près de la Terre. La NASA les surveille ', 'jour et nuit', ' avec des télescopes spéciaux.'],
         what2: ['Les scientifiques classent certains astéroïdes comme ', '« potentiellement dangereux »', ' quand ils peuvent passer à moins de 7,5 millions de km de la Terre ET mesurent plus de 140 mètres. Pour comparer : la tour Eiffel mesure 330 mètres, et un terrain de foot 100 mètres.'],
@@ -69,7 +70,7 @@ const COPY = {
         famous: 'Astéroïdes célèbres', dangerTag: 'Potentiellement dangereux', videos: 'Vidéos éducatives', more: 'En savoir plus', numbers: 'fr-FR',
     },
     en: {
-        badge: 'PLANETARY DEFENCE', title: 'Asteroids', subtitle: 'Discover the space rocks NASA keeps an eye on near our planet.',
+        title: 'Asteroids', subtitle: 'Discover the space rocks NASA keeps an eye on near our planet.',
         whatTitle: 'What is an asteroid?',
         what1: ['An asteroid is a ', 'big rock travelling through space', '! Most are found between Mars and Jupiter, in the “asteroid belt”, but some sometimes pass near Earth. NASA watches them ', 'day and night', ' with special telescopes.'],
         what2: ['Scientists call some asteroids ', '“potentially hazardous”', ' when they can pass within 7.5 million km of Earth AND are more than 140 metres across. To compare: the Eiffel Tower is 330 metres tall, and a football pitch is 100 metres long.'],
@@ -118,11 +119,7 @@ export default function AsteroidsPage() {
 
     return (
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem' }}>
-            <div className="page-header motion-enter">
-                <div className="badge"><SpaceIcon name="asteroid" size={18} className="inline-icon" /> {t.badge}</div>
-                <h1 className="page-title">{t.title}</h1>
-                <p className="page-subtitle">{t.subtitle}</p>
-            </div>
+            <PageHeader title={t.title} subtitle={t.subtitle} patch="asteroides" />
 
             <KidsGuide topic="asteroides" />
 

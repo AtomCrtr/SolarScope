@@ -1,5 +1,6 @@
 'use client'
 
+import MissionPatch from '@/components/learning/MissionPatch'
 import Link from '@/components/ui/LocaleLink'
 import { useId, useState } from 'react'
 import { completeMission, useLocalProgress, type MissionId } from '@/lib/client/local-progress'
@@ -11,16 +12,6 @@ import { frenchNonBreakingSpaces } from '@/lib/content/typography'
 const COPY = {
   fr: { kicker: 'Gagne ton tampon', hint: 'Réponds à deux questions sur la leçon pour tamponner ton passeport.', step: (n: number, total: number) => `Question ${n} sur ${total}`, next: 'Bonne réponse ! Encore une question.', right: 'Bravo, c’est la bonne réponse !', wrong: 'Pas tout à fait…', retry: 'Tu peux réessayer, sans rien perdre.', stamped: 'Tampon ajouté à mon passeport', open: 'Voir mon passeport' },
   en: { kicker: 'Earn your stamp', hint: 'Answer two questions about the lesson to stamp your passport.', step: (n: number, total: number) => `Question ${n} of ${total}`, next: 'Right! One more question.', right: 'Well done, that’s right!', wrong: 'Not quite…', retry: 'You can try again, you lose nothing.', stamped: 'Mission stamp saved in my passport', open: 'Open my passport' },
-}
-
-function StampMark() {
-  return (
-    <svg className="mission-stamp-mark" width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <circle cx="32" cy="32" r="28" stroke="currentColor" strokeWidth="3" strokeDasharray="4 3" />
-      <circle cx="32" cy="32" r="21" stroke="currentColor" strokeWidth="2" />
-      <path d="M22 33l7 7 14-15" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
 }
 
 // Drawn once per page load and kept, so the questions do not change while the child answers.
@@ -54,7 +45,7 @@ export default function MissionStamp({ mission }: { mission: Exclude<MissionId, 
   if (progress?.completed[mission]) {
     return (
       <div className="mission-check is-stamped" role={justStamped ? 'status' : undefined}>
-        <StampMark />
+        <MissionPatch name={mission} size={84} className="mission-stamp-mark" />
         <div>
           <strong>{justStamped ? copy.right : copy.stamped}</strong>
           {justStamped && <span>{copy.stamped}</span>}

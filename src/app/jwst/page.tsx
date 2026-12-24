@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import SpaceIcon, { type SpaceIconName } from '@/components/ui/SpaceIcon'
 import Image from 'next/image'
 import KidsGuide from '@/components/learning/KidsGuide'
+import PageHeader from '@/components/layout/PageHeader'
 import DataSourceNote from '@/components/learning/DataSourceNote'
 import MetricGrid from '@/components/space/MetricGrid'
 import { useSiteLocale } from '@/components/layout/LanguageToggle'
@@ -130,13 +131,7 @@ export default function JWSTPage() {
     <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem' }}>
 
       {/* HERO */}
-      <div className="page-header motion-enter">
-        <div className="badge" style={{ background: 'rgba(142, 197, 255, 0.12)', color: 'var(--nebula)', borderColor: 'rgba(142, 197, 255, 0.25)' }}>
-          <SpaceIcon name="telescope" size={18} className="inline-icon" /> JAMES WEBB SPACE TELESCOPE
-        </div>
-        <h1 className="page-title">{t.title}</h1>
-        <p className="page-subtitle">{t.subtitle}</p>
-      </div>
+      <PageHeader title={t.title} subtitle={t.subtitle} patch="jwst" />
 
       <KidsGuide topic="jwst" />
       <DataSourceNote

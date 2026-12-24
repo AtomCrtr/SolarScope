@@ -1,11 +1,10 @@
 import Link from '@/components/ui/LocaleLink'
-import SpaceIcon from '@/components/ui/SpaceIcon'
+import PageHeader from '@/components/layout/PageHeader'
 import PrintableGuidesButton from '@/components/learning/PrintableGuidesButton'
 import type { SiteLocale } from '@/lib/i18n/paths'
 
 const COPY = {
   fr: {
-    badge: 'ACCOMPAGNER',
     title: 'Parents et enseignants',
     subtitle: 'Des repères simples pour explorer l’espace avec un enfant, sans compte et sans collecte de données personnelles.',
     howTitle: 'Comment utiliser SolarScope',
@@ -32,7 +31,6 @@ const COPY = {
     ],
   },
   en: {
-    badge: 'GUIDANCE',
     title: 'Parents and teachers',
     subtitle: 'Simple tips to explore space with a child, with no account and no personal data collected.',
     howTitle: 'How to use SolarScope',
@@ -64,11 +62,7 @@ export default function ParentsContent({ locale }: { locale: SiteLocale }) {
   const copy = COPY[locale]
   return (
     <div className="container prose-page parent-page">
-      <header className="page-header">
-        <div className="badge"><SpaceIcon name="family" size={18} className="inline-icon" /> {copy.badge}</div>
-        <h1 className="page-title">{copy.title}</h1>
-        <p className="page-subtitle">{copy.subtitle}</p>
-      </header>
+      <PageHeader title={copy.title} subtitle={copy.subtitle} patch="parents" />
 
       <section className="parent-intro card">
         <h2>{copy.howTitle}</h2>

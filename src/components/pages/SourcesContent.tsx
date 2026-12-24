@@ -1,5 +1,5 @@
 import Link from '@/components/ui/LocaleLink'
-import SpaceIcon from '@/components/ui/SpaceIcon'
+import PageHeader from '@/components/layout/PageHeader'
 import { SCIENTIFIC_SOURCES, formatCheckedOn } from '@/lib/data/source-registry'
 import type { SiteLocale } from '@/lib/i18n/paths'
 
@@ -12,11 +12,7 @@ export default function SourcesContent({ locale }: { locale: SiteLocale }) {
 
   return (
     <div className="container prose-page sources-page">
-      <header className="page-header">
-        <div className="badge"><SpaceIcon name="search" size={18} className="inline-icon" /> {en ? 'DATA EXPLAINED' : 'DONNÉES EXPLIQUÉES'}</div>
-        <h1 className="page-title">{en ? 'How do we know this?' : 'Comment savons-nous cela ?'}</h1>
-        <p className="page-subtitle">{en ? 'Every important figure shows its source, its type and when it was last checked.' : 'Chaque chiffre important indique sa source, son type et sa dernière vérification.'}</p>
-      </header>
+      <PageHeader title={en ? 'How do we know this?' : 'Comment savons-nous cela ?'} subtitle={en ? 'Every important figure shows its source, its type and when it was last checked.' : 'Chaque chiffre important indique sa source, son type et sa dernière vérification.'} patch="sources" />
 
       <section className="card prose-card">
         <h2>{en ? 'Two kinds of data' : 'Deux sortes de données'}</h2>
