@@ -1,9 +1,9 @@
 import Link from '@/components/ui/LocaleLink'
+import PageHeader from '@/components/layout/PageHeader'
 import type { SiteLocale } from '@/lib/i18n/paths'
 
 const COPY = {
   fr: {
-    badge: 'CONFIDENTIALITÉ',
     title: 'Vos données restent sous votre contrôle',
     subtitle: 'SolarScope ne crée pas de compte utilisateur et ne vend aucune donnée personnelle.',
     sections: [
@@ -19,7 +19,6 @@ const COPY = {
     back: '← Retour à l’accueil',
   },
   en: {
-    badge: 'PRIVACY',
     title: 'Your data stays under your control',
     subtitle: 'SolarScope creates no user account and sells no personal data.',
     sections: [
@@ -40,11 +39,7 @@ export default function PrivacyContent({ locale }: { locale: SiteLocale }) {
   const copy = COPY[locale]
   return (
     <div className="container prose-page">
-      <header className="page-header">
-        <div className="badge">{copy.badge}</div>
-        <h1 className="page-title">{copy.title}</h1>
-        <p className="page-subtitle">{copy.subtitle}</p>
-      </header>
+      <PageHeader title={copy.title} subtitle={copy.subtitle} patch="confidentialite" />
 
       <section className="card prose-card">
         {copy.sections.map(([heading, paragraphs]) => (

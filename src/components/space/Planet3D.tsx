@@ -70,11 +70,14 @@ export default function Planet3D({
             textureUrl,
             (loadedTexture) => {
                 mat.map = loadedTexture
+                // The fallback colour would tint and darken the real picture.
+                mat.color.set(0xffffff)
                 mat.needsUpdate = true
             },
             undefined,
             () => {
                 mat.map = null
+                mat.color.set(fallbackColor)
                 mat.needsUpdate = true
                 onTextureError?.()
             },

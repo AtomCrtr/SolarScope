@@ -55,7 +55,7 @@ test('standalone mobile links provide a usable touch surface', async ({ page }, 
 
 test('the mobile menu remains usable', async ({ page }, testInfo) => {
   const viewport = page.viewportSize()
-  test.skip(testInfo.project.name === 'desktop' || !viewport || viewport.width >= 768, 'This viewport uses the expanded navigation')
+  test.skip(testInfo.project.name === 'desktop' || !viewport || viewport.width >= 1024, 'This viewport uses the expanded navigation')
   await page.goto('/')
   const menuButton = page.getByRole('button', { name: 'Ouvrir le menu' })
   await menuButton.click()

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import SpaceIcon, { type SpaceIconName } from '@/components/ui/SpaceIcon'
 import dynamic from 'next/dynamic'
 import KidsGuide from '@/components/learning/KidsGuide'
+import PageHeader from '@/components/layout/PageHeader'
 import MetricGrid from '@/components/space/MetricGrid'
 import { useSiteLocale } from '@/components/layout/LanguageToggle'
 import type { SiteLocale } from '@/lib/i18n/paths'
@@ -91,7 +92,7 @@ const ALL_TYPES = Object.keys(TYPE_COLORS) as MissionType[]
 
 const COPY = {
     fr: {
-        badge: 'EXPLORATION SPATIALE', title: 'Missions spatiales', subtitle: 'De Spoutnik à Artemis : près de 70 ans d’aventures humaines dans l’espace !',
+        title: 'Missions spatiales', subtitle: 'De Spoutnik à Artemis : près de 70 ans d’aventures humaines dans l’espace !',
         introTitle: 'Près de 70 ans d’exploration spatiale',
         intro: ['Depuis le premier satellite ', 'Spoutnik', ' en 1957, l’humanité n’a jamais cessé d’explorer l’espace. Des premiers pas sur la Lune aux rovers sur Mars, en passant par les télescopes qui voient les premières lumières de l’Univers, chaque mission repousse les limites de nos connaissances.'],
         kpis: 'Chiffres clés des missions spatiales', total: 'Missions présentées', activeCount: 'Missions en cours', agencies: 'Pays et agences', types: 'Types de missions',
@@ -101,7 +102,7 @@ const COPY = {
         all: 'Toutes', active: 'En cours', ended: 'Terminées', upcoming: 'À venir', activeTag: 'En cours', endedTag: 'Terminée', upcomingTag: 'À venir', count: (n: number) => `${n} mission${n > 1 ? 's' : ''}`, date: 'fr-FR',
     },
     en: {
-        badge: 'SPACE EXPLORATION', title: 'Space missions', subtitle: 'From Sputnik to Artemis: almost 70 years of human adventures in space!',
+        title: 'Space missions', subtitle: 'From Sputnik to Artemis: almost 70 years of human adventures in space!',
         introTitle: 'Almost 70 years of space exploration',
         intro: ['Since the first satellite, ', 'Sputnik', ', in 1957, humans have never stopped exploring space. From the first steps on the Moon to rovers on Mars and telescopes that see the Universe’s first light, every mission pushes back the limits of what we know.'],
         kpis: 'Key figures about space missions', total: 'Missions shown', activeCount: 'Ongoing missions', agencies: 'Countries and agencies', types: 'Kinds of missions',
@@ -139,11 +140,7 @@ export default function MissionsPage() {
 
     return (
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem' }}>
-            <div className="page-header motion-enter">
-                <div className="badge"><SpaceIcon name="rocket" size={18} className="inline-icon" /> {t.badge}</div>
-                <h1 className="page-title">{t.title}</h1>
-                <p className="page-subtitle">{t.subtitle}</p>
-            </div>
+            <PageHeader title={t.title} subtitle={t.subtitle} patch="missions" />
 
             <KidsGuide topic="missions" />
 

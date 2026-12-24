@@ -292,7 +292,7 @@ test('the mission action remains inside the notebook at common viewport sizes', 
 test('English pages live under /en with their own address and language', async ({ page }) => {
   await page.goto('/en', { waitUntil: 'domcontentloaded' })
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.locator('.home-category-card').filter({ hasText: 'Solar System' })).toBeVisible()
+  await expect(page.locator('.home-category').filter({ hasText: 'Solar System' })).toBeVisible()
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/en$/)
 
   await page.goto('/en/planetes', { waitUntil: 'domcontentloaded' })
@@ -352,7 +352,7 @@ test('SolarBot stories say what is true and what is made up', async ({ page }) =
 test('SolarBot hides the floating duplicate and works from any page', async ({ page }) => {
   await page.goto('/solarbot', { waitUntil: 'domcontentloaded' })
   await expect(page.locator('.solarbot-launcher')).toHaveCount(0)
-  await expect(page.getByText('Réponses préparées, sans IA', { exact: true })).toBeVisible()
+  await expect(page.getByText(/écrites à l’avance, sans IA/)).toBeVisible()
   expect(await page.evaluate(() => window.scrollY)).toBeLessThan(10)
 
   await page.goto('/mars', { waitUntil: 'domcontentloaded' })

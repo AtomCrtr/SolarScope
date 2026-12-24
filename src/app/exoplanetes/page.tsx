@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import SpaceIcon, { type SpaceIconName } from '@/components/ui/SpaceIcon'
 import KidsGuide from '@/components/learning/KidsGuide'
+import PageHeader from '@/components/layout/PageHeader'
 import ExoplanetCatalog from '@/components/space/ExoplanetCatalog'
 import { useSiteLocale } from '@/components/layout/LanguageToggle'
 import type { SiteLocale } from '@/lib/i18n/paths'
@@ -60,7 +61,7 @@ const LINKS: Array<{ label: string; url: string; desc: Text }> = [
 
 const COPY = {
     fr: {
-        badge: 'EXPLORATION GALACTIQUE', title: 'Exoplanètes', subtitle: 'Pars à la recherche des planètes qui tournent autour d’autres étoiles.',
+        title: 'Exoplanètes', subtitle: 'Pars à la recherche des planètes qui tournent autour d’autres étoiles.',
         whatTitle: 'C’est quoi une exoplanète ?',
         what1: ['Une exoplanète, c’est une planète qui tourne autour d’une ', 'autre étoile', ' que le Soleil ! On en a découvert des milliers depuis 1995, grâce à des télescopes comme ', 'Kepler', ' et ', 'James Webb', '.'],
         what2: ['La ', '« zone habitable »', ' est la région autour d’une étoile où la température pourrait permettre de l’eau liquide. Cela ne prouve pas qu’une planète est habitable : son atmosphère et sa surface comptent aussi.'],
@@ -75,7 +76,7 @@ const COPY = {
         habitableOnly: 'Zone habitable uniquement', allPlanets: 'Toutes les exoplanètes', famous: 'Exoplanètes célèbres', inZone: 'Dans la zone habitable', videos: 'Vidéos éducatives', more: 'En savoir plus',
     },
     en: {
-        badge: 'GALACTIC EXPLORATION', title: 'Exoplanets', subtitle: 'Go looking for planets that travel around other stars.',
+        title: 'Exoplanets', subtitle: 'Go looking for planets that travel around other stars.',
         whatTitle: 'What is an exoplanet?',
         what1: ['An exoplanet is a planet that goes around a ', 'star other than the Sun', '! Thousands have been found since 1995, thanks to telescopes such as ', 'Kepler', ' and ', 'James Webb', '.'],
         what2: ['The ', '“habitable zone”', ' is the area around a star where the temperature could allow liquid water. That does not prove a planet is habitable: its atmosphere and surface matter too.'],
@@ -100,11 +101,7 @@ export default function ExoplanetesPage() {
 
     return (
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem' }}>
-            <div className="page-header motion-enter">
-                <div className="badge"><SpaceIcon name="sparkle" size={18} className="inline-icon" /> {t.badge}</div>
-                <h1 className="page-title">{t.title}</h1>
-                <p className="page-subtitle">{t.subtitle}</p>
-            </div>
+            <PageHeader title={t.title} subtitle={t.subtitle} patch="exoplanetes" />
 
             <KidsGuide topic="exoplanetes" />
 

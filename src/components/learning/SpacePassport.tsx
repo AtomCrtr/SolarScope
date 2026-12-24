@@ -1,10 +1,12 @@
 'use client'
 
 import Link from '@/components/ui/LocaleLink'
+import PageHeader from '@/components/layout/PageHeader'
 import { useState } from 'react'
 import { clearLocalProgress, SKY_OBJECT_IDS, useLocalProgress, type LocalProgress, type MissionId, type SkyObjectId } from '@/lib/client/local-progress'
 import { SITE_URL } from '@/lib/config/site'
 import { missionState, nextMission, passportRank, PASSPORT_MISSIONS, type MissionState } from '@/lib/content/passport'
+import MissionPatch from '@/components/learning/MissionPatch'
 import Cosmo from '@/components/learning/Cosmo'
 import PassportTransfer from '@/components/learning/PassportTransfer'
 import { useSiteLocale } from '@/components/layout/LanguageToggle'
@@ -24,7 +26,6 @@ const SKY_OBJECTS: Record<SkyObjectId, { fr: string; en: string }> = {
 
 const COPY = {
   fr: {
-    badge: 'MON ESPACE',
     title: 'Mon passeport spatial',
     subtitle: 'Garde la trace de tes missions sans créer de compte.',
     kicker: 'MON PASSEPORT SPATIAL',
@@ -63,7 +64,6 @@ const COPY = {
     goSky: 'Préparer une observation',
   },
   en: {
-    badge: 'MY SPACE',
     title: 'My space passport',
     subtitle: 'Keep track of your missions without creating an account.',
     kicker: 'MY SPACE PASSPORT',
@@ -147,11 +147,7 @@ export default function SpacePassport() {
 
   return (
     <div lang={locale === 'en' ? 'en' : undefined}>
-      <header className="page-header">
-        <div className="badge"><SpaceIcon name="passport" size={16} className="inline-icon" /> {copy.badge}</div>
-        <h1 className="page-title">{copy.title}</h1>
-        <p className="page-subtitle">{copy.subtitle}</p>
-      </header>
+      <PageHeader title={copy.title} subtitle={copy.subtitle} patch="passeport" />
 
       <section className="passport card" aria-labelledby="passport-title">
         <div className="passport-print-header" aria-hidden="true">
@@ -178,7 +174,7 @@ export default function SpacePassport() {
         {ready && (
           suggestion
             ? <Link href={suggestion.href} className="passport-next">
-                <span className="passport-mission-icon"><SpaceIcon name={suggestion.icon} size={24} /></span>
+                <MissionPatch name={suggestion.id} size={56} />
                 <span><small>{copy.next}</small><strong>{suggestion.title[locale]}</strong></span>
                 <span aria-hidden="true" className="passport-next-arrow">→</span>
               </Link>
@@ -202,7 +198,7 @@ export default function SpacePassport() {
                     requestAnimationFrame(() => document.getElementById('passport-detail')?.scrollIntoView({ block: 'nearest' }))
                   }}
                 >
-                  {state === 'stamped' ? <StampMark /> : <span className="passport-mission-icon"><SpaceIcon name={mission.icon} size={24} /></span>}
+                  <MissionPatch name={mission.id} />
                   <strong>{mission.title[locale]}</strong>
                   <small>{copy.states[state]}</small>
                 </button>

@@ -39,8 +39,8 @@ export default function StarField() {
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
                 z: Math.random(),
-                size: Math.random() * 2 + 0.3,
-                opacity: Math.random() * 0.8 + 0.2,
+                size: Math.random() * 1.2 + 0.3,
+                opacity: Math.random() * 0.45 + 0.15,
                 speed: Math.random() * 0.3 + 0.05,
             })
         }

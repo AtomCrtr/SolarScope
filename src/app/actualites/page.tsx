@@ -5,6 +5,7 @@ import SpaceIcon from '@/components/ui/SpaceIcon'
 
 import type { NewsArticle } from '@/lib/data/space-data'
 import KidsGuide from '@/components/learning/KidsGuide'
+import PageHeader from '@/components/layout/PageHeader'
 import { useSiteLocale } from '@/components/layout/LanguageToggle'
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -26,7 +27,7 @@ const CATEGORY_EN: Record<string, string> = {
 
 const COPY = {
   fr: {
-    date: 'fr-FR', unknownDate: 'Date inconnue', all: 'Toutes', badge: 'PUBLICATIONS OFFICIELLES', title: 'Actualités spatiales',
+    date: 'fr-FR', unknownDate: 'Date inconnue', all: 'Toutes', title: 'Actualités spatiales',
     subtitle: 'Les nouvelles publiées par la NASA, avec leur date et leur source pour pouvoir les vérifier.',
     feedDown: 'Flux temporairement indisponible', feedOk: 'Flux officiel NASA connecté', updated: (time: string) => `Actualisé à ${time}`, syncing: 'Synchronisation en cours', english: 'Articles en anglais',
     checkSource: 'Vérifier la source ↗', searchLabel: 'Rechercher dans les articles', search: 'Rechercher dans les publications…', loading: 'Chargement…', count: (n: number) => `${n} publication${n > 1 ? 's' : ''}`,
@@ -34,7 +35,7 @@ const COPY = {
     empty: 'Aucun article ne correspond à cette recherche.', read: 'Lire l’article ↗',
   },
   en: {
-    date: 'en-GB', unknownDate: 'Unknown date', all: 'All', badge: 'OFFICIAL PUBLICATIONS', title: 'Space news',
+    date: 'en-GB', unknownDate: 'Unknown date', all: 'All', title: 'Space news',
     subtitle: 'News published by NASA, with its date and source so you can check it.',
     feedDown: 'Feed temporarily unavailable', feedOk: 'Official NASA feed connected', updated: (time: string) => `Updated at ${time}`, syncing: 'Syncing', english: 'Articles in English',
     checkSource: 'Check the source ↗', searchLabel: 'Search the articles', search: 'Search the publications…', loading: 'Loading…', count: (n: number) => `${n} publication${n === 1 ? '' : 's'}`,
@@ -99,11 +100,7 @@ export default function ActualitesPage() {
 
   return (
     <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem' }}>
-      <header className="page-header motion-enter">
-        <div className="badge"><SpaceIcon name="news" size={18} className="inline-icon" /> {t.badge}</div>
-        <h1 className="page-title">{t.title}</h1>
-        <p className="page-subtitle">{t.subtitle}</p>
-      </header>
+      <PageHeader title={t.title} subtitle={t.subtitle} patch="actualites" />
 
       <KidsGuide topic="actualites" />
 

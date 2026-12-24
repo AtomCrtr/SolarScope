@@ -4,6 +4,7 @@ import { Fragment, useState, useRef, useEffect } from 'react'
 import SpaceIcon from '@/components/ui/SpaceIcon'
 
 import KidsGuide from '@/components/learning/KidsGuide'
+import PageHeader from '@/components/layout/PageHeader'
 import SolarBotSourceLinks from '@/components/assistant/SolarBotSourceLinks'
 import { answerSolarBot } from '@/lib/content/solarbot'
 import { SOLARBOT_THEMES, SOLARBOT_TOPICS } from '@/lib/content/solarbot-answers'
@@ -29,8 +30,8 @@ const COPY = {
     fr: {
         time: 'fr-FR', now: 'maintenant',
         welcome: 'Bonjour ! Je suis **SolarBot**, ton compagnon spatial.\n\nJe ne suis pas une intelligence artificielle : je choisis parmi des réponses **déjà écrites** à partir de pages de la NASA. Pose-moi une question à la fois, ou choisis-en une dans la liste. Si je ne sais pas, je te le dirai !',
-        subtitle: 'Pose une question sur l’espace, ou lis une petite histoire. Chaque réponse indique ses sources.',
-        badge: 'Réponses préparées, sans IA', all: 'Voir toutes les questions', tabs: { chat: 'Questions', story: 'Histoires' }, inputLabel: 'Question pour SolarBot', placeholder: 'Pose ta question sur l’espace…', send: 'Envoyer la question', clear: 'Effacer la conversation', clearTitle: 'Effacer',
+        subtitle: 'Pose une question sur l’espace, ou lis une petite histoire. Les réponses sont écrites à l’avance, sans IA, et indiquent leurs sources.',
+        all: 'Voir toutes les questions', tabs: { chat: 'Questions', story: 'Histoires' }, inputLabel: 'Question pour SolarBot', placeholder: 'Pose ta question sur l’espace…', send: 'Envoyer la question', clear: 'Effacer la conversation', clearTitle: 'Effacer',
         storiesTitle: 'Histoires de l’espace', storiesText: 'Choisis une histoire à lire. À la fin, découvre ce qui est vrai et ce qui est inventé.',
         kind: { true: 'Histoire vraie', invented: 'Histoire inventée' }, truth: 'Vrai ou inventé ?',
         privacy: 'Tes questions restent dans ton navigateur : elles ne sont envoyées nulle part et s’effacent quand tu quittes la page. Garde tout de même l’habitude de ne jamais écrire ton nom, ton adresse ou ton école sur Internet.',
@@ -38,8 +39,8 @@ const COPY = {
     en: {
         time: 'en-GB', now: 'now',
         welcome: 'Hello! I am **SolarBot**, your space companion.\n\nI am not an artificial intelligence: I choose from answers that were **already written** using NASA pages. Ask me one question at a time, or pick one from the list. If I do not know, I will tell you!',
-        subtitle: 'Ask a question about space, or read a short story. Every answer names its sources.',
-        badge: 'Prepared answers, no AI', all: 'See all the questions', tabs: { chat: 'Questions', story: 'Stories' }, inputLabel: 'Question for SolarBot', placeholder: 'Ask your question about space…', send: 'Send the question', clear: 'Clear the conversation', clearTitle: 'Clear',
+        subtitle: 'Ask a question about space, or read a short story. The answers are written in advance, without AI, and name their sources.',
+        all: 'See all the questions', tabs: { chat: 'Questions', story: 'Stories' }, inputLabel: 'Question for SolarBot', placeholder: 'Ask your question about space…', send: 'Send the question', clear: 'Clear the conversation', clearTitle: 'Clear',
         storiesTitle: 'Space stories', storiesText: 'Choose a story to read. At the end, find out what is true and what is made up.',
         kind: { true: 'True story', invented: 'Made-up story' }, truth: 'True or made up?',
         privacy: 'Your questions stay in your browser: they are not sent anywhere and disappear when you leave the page. Still, keep the habit of never writing your name, your address or your school on the Internet.',
@@ -96,13 +97,7 @@ export default function SolarBotPage() {
 
     return (
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem', maxWidth: 860 }}>
-            <div className="page-header motion-enter">
-                <div className="badge solarbot-hero-status" style={{ background: 'rgba(142, 197, 255, 0.12)', color: 'var(--nebula)', borderColor: 'rgba(142, 197, 255, 0.25)' }}>
-                    <SpaceIcon name="robot" size={18} className="inline-icon" /> {t.badge}
-                </div>
-                <h1 className="page-title">SolarBot</h1>
-                <p className="page-subtitle">{t.subtitle}</p>
-            </div>
+            <PageHeader title="SolarBot" subtitle={t.subtitle} patch="solarbot" />
 
             <KidsGuide topic="solarbot" />
 

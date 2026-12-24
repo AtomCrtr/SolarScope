@@ -190,7 +190,7 @@ export default function Navbar() {
                     </Link>
 
                     {/* ── Desktop nav — grouped dropdowns ── */}
-                    <nav className="site-desktop-nav max-md:hidden" style={{ display: 'flex', alignItems: 'center', gap: '2px', flex: 1, justifyContent: 'center' }}>
+                    <nav className="site-desktop-nav max-lg:hidden" style={{ display: 'flex', alignItems: 'center', gap: '2px', flex: 1, justifyContent: 'center' }}>
 
                         {/* Accueil pill */}
                         <Link href="/" style={{
@@ -301,7 +301,7 @@ export default function Navbar() {
                     {/* ── Right slot: language + mobile hamburger ── */}
                     <div className="site-navbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
                         <LanguageToggle />
-                        {/* Mobile hamburger — Tailwind md:hidden hides it on ≥768px */}
+                        {/* Mobile hamburger — Tailwind lg:hidden hides it on ≥1024px */}
                         <button
                             ref={mobileButtonRef}
                             onClick={() => setMobileOpen(!mobileOpen)}
@@ -309,15 +309,15 @@ export default function Navbar() {
                             aria-expanded={mobileOpen}
                             aria-controls="mobile-navigation"
                             type="button"
-                            className="md:hidden"
+                            className="lg:hidden"
                             style={{
-                                width: 36, height: 36, borderRadius: 10,
+                                width: 44, height: 44, borderRadius: 12,
                                 background: mobileOpen ? 'rgba(142, 197, 255, 0.15)' : 'rgba(255,255,255,0.05)',
                                 border: `1px solid ${mobileOpen ? 'rgba(142, 197, 255, 0.3)' : 'rgba(255,255,255,0.08)'}`,
                                 cursor: 'pointer', color: 'var(--text)', flexShrink: 0,
                                 alignItems: 'center', justifyContent: 'center',
                                 fontSize: '1rem', transition: 'all 0.2s',
-                                // Do NOT set display here — let md:hidden do it
+                                // Do NOT set display here — let lg:hidden do it
                             }}
                         >
                             <>
@@ -333,7 +333,7 @@ export default function Navbar() {
             {/* ── Mobile menu — grouped accordion ── */}
             <>
                 {mobileOpen && (
-                    <div ref={mobileMenuRef} id="mobile-navigation" className="md:hidden motion-enter" style={{
+                    <div ref={mobileMenuRef} id="mobile-navigation" className="lg:hidden motion-enter" style={{
                             position: 'absolute', top: 'var(--navbar-h)', left: 0, right: 0,
                             background: 'rgba(11,16,38,0.97)',
                             backdropFilter: 'saturate(180%) blur(32px)',

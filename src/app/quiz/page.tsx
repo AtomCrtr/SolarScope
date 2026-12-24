@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import SpaceIcon, { type SpaceIconName } from '@/components/ui/SpaceIcon'
 import KidsGuide from '@/components/learning/KidsGuide'
+import PageHeader from '@/components/layout/PageHeader'
 import { useSiteLocale } from '@/components/layout/LanguageToggle'
 import { recordQuizScore } from '@/lib/client/local-progress'
 import { ANECDOTES, QUIZ_LEVELS, quizBank, type QuizLevelId } from '@/lib/content/quiz-bank'
@@ -28,7 +29,7 @@ const VIDEOS: Array<{ title: Text; url: string; fallback: string; fallbackLabel:
 
 const COPY = {
     fr: {
-        badge: 'COIN DES CURIEUX', title: 'Le coin des curieux', subtitle: 'Quiz, vidéos, anecdotes et événements célestes pour les jeunes explorateurs !',
+        title: 'Le coin des curieux', subtitle: 'Quiz, vidéos, anecdotes et événements célestes pour les jeunes explorateurs !',
         tabs: { quiz: 'Quiz', videos: 'Vidéos', events: 'Événements', anecdotes: 'Anecdotes' },
         chooseLevel: 'Choisis ton niveau', levelText: 'Chaque niveau a ses propres questions : tu peux changer à tout moment !', questions: (n: number) => `${n} questions`,
         changeLevel: 'Changer de niveau', restart: 'Recommencer', perfect: 'Parfait ! Tu es un as de l’espace !', great: 'Excellent travail ! Tu maîtrises bien l’astronomie !', keepGoing: 'Continue à explorer, tu vas y arriver !',
@@ -40,7 +41,7 @@ const COPY = {
         eventsText: 'Les calendriers astronomiques changent chaque année. Ces liens officiels donnent toujours les dates les plus récentes.', openNasa: 'Ouvrir la source NASA ↗',
     },
     en: {
-        badge: 'CURIOUS CORNER', title: 'The curious corner', subtitle: 'Quizzes, videos, fun facts and sky events for young explorers!',
+        title: 'The curious corner', subtitle: 'Quizzes, videos, fun facts and sky events for young explorers!',
         tabs: { quiz: 'Quiz', videos: 'Videos', events: 'Events', anecdotes: 'Fun facts' },
         chooseLevel: 'Choose your level', levelText: 'Each level has its own questions: you can switch at any time!', questions: (n: number) => `${n} questions`,
         changeLevel: 'Change level', restart: 'Start again', perfect: 'Perfect! You are a space ace!', great: 'Great work! You know your astronomy!', keepGoing: 'Keep exploring, you will get there!',
@@ -108,11 +109,7 @@ export default function QuizPage() {
 
     return (
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem' }}>
-            <div className="page-header motion-enter">
-                <div className="badge"><SpaceIcon name="quiz" size={18} className="inline-icon" /> {t.badge}</div>
-                <h1 className="page-title">{t.title}</h1>
-                <p className="page-subtitle">{t.subtitle}</p>
-            </div>
+            <PageHeader title={t.title} subtitle={t.subtitle} patch="quiz" />
 
             <KidsGuide topic="quiz" />
 

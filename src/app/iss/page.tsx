@@ -6,6 +6,7 @@ import SpaceIcon, { type SpaceIconName } from '@/components/ui/SpaceIcon'
 import Link from '@/components/ui/LocaleLink'
 import type { DashboardData, IssPosition } from '@/lib/data/space-data'
 import KidsGuide from '@/components/learning/KidsGuide'
+import PageHeader from '@/components/layout/PageHeader'
 import DataSourceNote from '@/components/learning/DataSourceNote'
 import MetricGrid from '@/components/space/MetricGrid'
 import { useDaysSince } from '@/lib/client/use-client-value'
@@ -13,8 +14,8 @@ import { useSiteLocale } from '@/components/layout/LanguageToggle'
 
 const COPY = {
     fr: {
-        unavailable: 'Indisponible', badge: 'STATION SPATIALE — POSITION EN DIRECT',
-        subtitle: ['La Station spatiale internationale se déplace à ', '28 000 km/h', ' : elle fait le tour de la Terre en environ 92 minutes !'],
+        unavailable: 'Indisponible',
+        subtitle: ['La Station spatiale internationale se déplace à ', '28 000 km/h', ' : elle fait le tour de la Terre en environ 92 minutes !'],
         sourceNote: 'Position mise à jour par le site ; les repères restent affichés si le flux est indisponible',
         telemetry: 'TÉLÉMÉTRIE ORBITALE', whereNow: 'Où se trouve la station maintenant ?',
         connecting: 'Connexion en cours…', feedDown: 'Flux indisponible', lastKnown: 'Dernière position connue', every5s: 'Actualisation toutes les 5 s',
@@ -33,8 +34,8 @@ const COPY = {
         nextLaunch: 'Prochain lancement', seeAll: 'Voir tous →', date: 'fr-FR',
     },
     en: {
-        unavailable: 'Unavailable', badge: 'SPACE STATION — LIVE POSITION',
-        subtitle: ['The International Space Station travels at ', '28,000 km/h', ': it goes around Earth in about 92 minutes!'],
+        unavailable: 'Unavailable',
+        subtitle: ['The International Space Station travels at ', '28,000 km/h', ': it goes around Earth in about 92 minutes!'],
         sourceNote: 'Position updated by the site; the key figures stay on screen if the feed is unavailable',
         telemetry: 'ORBITAL TELEMETRY', whereNow: 'Where is the station right now?',
         connecting: 'Connecting…', feedDown: 'Feed unavailable', lastKnown: 'Last known position', every5s: 'Updated every 5 s',
@@ -141,15 +142,7 @@ export default function ISSPage() {
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem' }}>
 
             {/* Header */}
-            <div className="page-header motion-enter">
-                <div className="badge" style={{ background: 'rgba(59,130,246,0.12)', color: '#60a5fa', borderColor: 'rgba(59,130,246,0.25)' }}>
-                    <SpaceIcon name="satellite" size={18} className="inline-icon" /> {t.badge}
-                </div>
-                <h1 className="page-title">ISS Tracker</h1>
-                <p className="page-subtitle">
-                    {t.subtitle[0]}<strong style={{ color: '#60a5fa' }}>{t.subtitle[1]}</strong>{t.subtitle[2]}
-                </p>
-            </div>
+            <PageHeader title="ISS Tracker" subtitle={<>{t.subtitle[0]}<strong>{t.subtitle[1]}</strong>{t.subtitle[2]}</>} patch="iss" />
 
             <KidsGuide topic="iss" />
             <DataSourceNote source="NASA / Human Spaceflight" href="https://www.nasa.gov/international-space-station/" refreshed={t.sourceNote} />

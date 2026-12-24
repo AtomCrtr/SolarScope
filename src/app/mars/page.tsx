@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import SpaceIcon, { type SpaceIconName } from '@/components/ui/SpaceIcon'
 import Image from 'next/image'
+import MissionPatch from '@/components/learning/MissionPatch'
 import KidsGuide from '@/components/learning/KidsGuide'
 import DataSourceNote from '@/components/learning/DataSourceNote'
 import MarsMission from '@/components/learning/MarsMission'
@@ -127,7 +128,7 @@ const FUN_FACTS: Array<{ icon: SpaceIconName; fact: Text }> = [
 
 const COPY = {
     fr: {
-        badge: 'ROVERS NASA — MISSIONS VÉRIFIÉES', intro: 'Mars est la quatrième planète autour du Soleil. Deux rovers de la NASA y roulent encore et plusieurs engins l’observent depuis l’espace.',
+        intro: 'Mars est la quatrième planète autour du Soleil. Deux rovers de la NASA y roulent encore et plusieurs engins l’observent depuis l’espace.',
         chooseRover: 'Choisir un rover', drag: 'Maintenir et glisser pour explorer', verified: 'NASA · vérifié le 26/07/2026',
         sourceNote: 'Données de référence et état des missions : elles ne sont pas suivies en direct.',
         factsKicker: 'REPÈRES MARTIENS', factsTitle: 'Mars en huit chiffres', factsBadge: 'Données NASA de référence', factsLabel: 'Chiffres clés de Mars', nasaSheet: 'Voir la fiche NASA',
@@ -140,7 +141,7 @@ const COPY = {
         active: '● Actif', ended: '○ Mission terminée', timelineTitle: 'Histoire de l’exploration martienne', didYouKnow: 'Le savais-tu ?',
     },
     en: {
-        badge: 'NASA ROVERS — CHECKED MISSIONS', intro: 'Mars is the fourth planet from the Sun. Two NASA rovers are still driving there, and several spacecraft watch it from space.',
+        intro: 'Mars is the fourth planet from the Sun. Two NASA rovers are still driving there, and several spacecraft watch it from space.',
         chooseRover: 'Choose a rover', drag: 'Press and drag to explore', verified: 'NASA · checked on 26/07/2026',
         sourceNote: 'Reference data and mission status: they are not tracked live.',
         factsKicker: 'MARS AT A GLANCE', factsTitle: 'Mars in eight numbers', factsBadge: 'NASA reference data', factsLabel: 'Key figures about Mars', nasaSheet: 'See the NASA fact sheet',
@@ -197,11 +198,9 @@ export default function MarsPage() {
             {/* ── HERO ── */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', alignItems: 'center', marginBottom: '2.5rem' }} className="max-sm:grid-cols-1">
                 <div className="motion-enter">
-                    <div className="badge" style={{ background: 'rgba(239,68,68,0.12)', color: '#f87171', borderColor: 'rgba(239,68,68,0.25)' }}>
-                        <SpaceIcon name="robot" size={18} className="inline-icon" /> {t.badge}
-                    </div>
+                    <MissionPatch name="mars" size={104} className="mars-hero-patch" />
                     <h1 className="page-title">Mars</h1>
-                    <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.75, maxWidth: 440, marginBottom: '1.5rem' }}>{t.intro}</p>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.75, maxWidth: 440, margin: '0.75rem 0 1.5rem' }}>{t.intro}</p>
                     {/* Active rover selector */}
                     <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }} role="tablist" aria-label={t.chooseRover}>
                         {ACTIVE_ROVERS.map(r => (
