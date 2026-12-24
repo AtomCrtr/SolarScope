@@ -11,15 +11,14 @@ const allSources: ServiceHealthSources = {
   xray: true,
   flares: true,
   apod: true,
-  gemini: true,
 }
 
 describe('service health summary', () => {
-  it('keeps the application operational when optional Gemini uses its fallback', () => {
-    expect(summarizeServiceHealth({ ...allSources, gemini: false })).toMatchObject({
+  it('keeps the application operational when one source is down', () => {
+    expect(summarizeServiceHealth({ ...allSources, crew: false })).toMatchObject({
       status: 'degraded',
       httpStatus: 200,
-      healthyScientificSources: 9,
+      healthyScientificSources: 8,
     })
   })
 
@@ -43,7 +42,7 @@ describe('service health summary', () => {
     expect(summarizeServiceHealth({ ...allSources, apod: false })).toMatchObject({ status: 'degraded', httpStatus: 200 })
   })
 
-  it('reports full health when scientific sources and Gemini respond', () => {
+  it('reports full health when every scientific source responds', () => {
     expect(summarizeServiceHealth(allSources)).toMatchObject({ status: 'ok', httpStatus: 200 })
   })
 })

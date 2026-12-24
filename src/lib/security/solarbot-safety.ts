@@ -12,8 +12,3 @@ export const SOLARBOT_PRIVACY_REMINDER_EN = 'To stay safe, do not share your nam
 export function containsSensitivePersonalInformation(value: string): boolean {
   return PERSONAL_INFORMATION_PATTERNS.some((pattern) => pattern.test(value))
 }
-
-export function solarBotContentIsSafe(question: string, history: Array<{ text: string }>): boolean {
-  return !containsSensitivePersonalInformation(question)
-    && history.every((message) => !containsSensitivePersonalInformation(message.text))
-}

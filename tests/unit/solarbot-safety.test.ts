@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { containsSensitivePersonalInformation, solarBotContentIsSafe } from '../../src/lib/security/solarbot-safety'
+import { containsSensitivePersonalInformation } from '../../src/lib/security/solarbot-safety'
 
 describe('solarbot privacy guard', () => {
   it.each([
@@ -12,10 +12,6 @@ describe('solarbot privacy guard', () => {
   })
 
   it('allows an astronomy question without personal information', () => {
-    expect(solarBotContentIsSafe('Pourquoi la Lune change de forme ?', [])).toBe(true)
-  })
-
-  it('blocks personal information in the previous conversation too', () => {
-    expect(solarBotContentIsSafe('Pourquoi Mars est rouge ?', [{ text: 'Mon adresse est 12 rue des Étoiles' }])).toBe(false)
+    expect(containsSensitivePersonalInformation('Pourquoi la Lune change de forme ?')).toBe(false)
   })
 })

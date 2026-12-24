@@ -248,18 +248,18 @@ export const LEARNING_TOPICS: Record<LearningTopicId, LearningTopic> = {
   solarbot: {
     label: 'MISSION SOLARBOT',
     question: 'Comment poser une bonne question à SolarBot ?',
-    summary: 'Demande une seule chose à la fois et précise si tu veux une réponse très simple. SolarBot peut se tromper : ne partage aucune information personnelle et vérifie les faits importants.',
-    analogy: 'SolarBot est comme un compagnon de recherche très rapide, mais il a parfois besoin qu’un humain vérifie son travail.',
+    summary: 'Demande une seule chose à la fois, avec des mots simples. SolarBot cherche ces mots dans sa liste de réponses déjà écrites. S’il n’a pas la réponse, il te le dit.',
+    analogy: 'SolarBot est comme un petit livre de questions et de réponses : il t’aide à trouver vite la bonne page, mais il ne peut pas inventer une page qui manque.',
     takeaways: [
-      'Tu peux demander : « Explique-moi comme si j’avais 8 ans. »',
+      'Un ou deux mots précis suffisent souvent : « trou noir », « Saturne ».',
       'Une histoire inventée doit rester différente d’un fait scientifique.',
       'Ne donne jamais ton nom complet, ton adresse ou ton école.',
     ],
     glossary: [
-      { term: 'Intelligence artificielle', definition: 'Un programme capable de produire une réponse à partir de nombreux exemples.' },
-      { term: 'Vérifier', definition: 'Comparer une information avec une source fiable.' },
+      { term: 'Mot-clé', definition: 'Un mot important qui aide à trouver une réponse.' },
+      { term: 'Source', definition: 'L’endroit d’où vient une information, comme une page de la NASA.' },
     ],
-    deepDive: 'SolarBot reçoit une consigne pour employer des phrases courtes et signaler les incertitudes. Une IA ne comprend toutefois pas le monde comme un humain et peut produire une réponse convaincante mais fausse.',
-    challenge: 'Pose une question, puis demande à SolarBot de résumer sa réponse en une seule phrase.',
+    deepDive: 'SolarBot n’est pas une intelligence artificielle. C’est un programme qui compare les mots de ta question à une liste, puis affiche un texte écrit à l’avance à partir de pages officielles. Il peut mal comprendre une question : regarde bien le titre de la réponse et sa source.',
+    challenge: 'Pose une question, puis explique la réponse à quelqu’un en une seule phrase.',
   },
 }

@@ -54,8 +54,8 @@ export const EXTRA_CHECKS: Extra = {
     { question: 'Que fait un article sérieux ?', choices: ['Il sépare les faits des suppositions', 'Il invente les chiffres', 'Il n’indique jamais la date'], answer: 0, explanation: 'Un bon article dit ce qui est confirmé, ce qui est probable et ce qui reste incertain.' },
   ],
   solarbot: [
-    { question: 'SolarBot peut-il se tromper ?', choices: ['Non, jamais', 'Oui : il faut vérifier les faits importants', 'Seulement quand il pleut'], answer: 1, explanation: 'Une IA peut donner une réponse convaincante mais fausse. On vérifie avec une source fiable.' },
-    { question: 'Comment obtenir une réponse plus simple de SolarBot ?', choices: ['Demander : « Explique-moi comme si j’avais 8 ans »', 'Écrire tout en majuscules', 'Poser dix questions à la fois'], answer: 0, explanation: 'Demande une seule chose à la fois et précise que tu veux une explication simple.' },
+    { question: 'D’où viennent les réponses de SolarBot ?', choices: ['Il les invente au hasard', 'Elles sont écrites à l’avance, avec leurs sources', 'D’un extraterrestre'], answer: 1, explanation: 'Les réponses ont été écrites à partir de pages officielles. Tu peux ouvrir la source pour vérifier.' },
+    { question: 'Que fait SolarBot s’il ne connaît pas la réponse ?', choices: ['Il te le dit', 'Il invente quelque chose', 'Il se met en colère'], answer: 0, explanation: 'Dire « je ne sais pas » est honnête. Tu peux alors chercher avec un adulte.' },
   ],
 }
 
@@ -109,7 +109,7 @@ export const ENGLISH_EXTRA_CHECKS: Extra = {
     { question: 'What does a serious article do?', choices: ['It keeps facts separate from guesses', 'It makes up numbers', 'It never gives the date'], answer: 0, explanation: 'A good article says what is confirmed, what is likely and what is still uncertain.' },
   ],
   solarbot: [
-    { question: 'Can SolarBot make mistakes?', choices: ['No, never', 'Yes: check the important facts', 'Only when it rains'], answer: 1, explanation: 'An AI can give an answer that sounds right but is wrong. Check it with a reliable source.' },
-    { question: 'How can you get a simpler answer from SolarBot?', choices: ['Ask: “Explain it as if I were 8 years old”', 'Write in capital letters', 'Ask ten questions at once'], answer: 0, explanation: 'Ask one thing at a time and say you want a simple explanation.' },
+    { question: 'Where do SolarBot’s answers come from?', choices: ['It makes them up at random', 'They are written in advance, with their sources', 'From an alien'], answer: 1, explanation: 'The answers were written using official pages. You can open the source to check.' },
+    { question: 'What does SolarBot do when it does not know the answer?', choices: ['It tells you', 'It makes something up', 'It gets angry'], answer: 0, explanation: 'Saying “I do not know” is honest. You can then look for the answer with an adult.' },
   ],
 }

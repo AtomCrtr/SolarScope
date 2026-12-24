@@ -1,139 +1,61 @@
-export type PublicSolarBotSource = {
-  id: string
-  label: string
-  href: string
-  organization: 'NASA' | 'NOAA'
-}
+export type SolarBotSource = { label: string; href: string }
 
-type SolarBotSource = PublicSolarBotSource & {
-  fact: string
-  keywords: string[]
-}
+/** Official pages the prepared answers were checked against. The weekly check opens every link. */
+export const SOLARBOT_SOURCES = {
+  stars: { label: 'NASA Science — Stars', href: 'https://science.nasa.gov/universe/stars/' },
+  sun: { label: 'NASA Science — Sun Facts', href: 'https://science.nasa.gov/sun/facts/' },
+  sunActivity: { label: 'NASA Space Place — Sunspots and Solar Flares', href: 'https://spaceplace.nasa.gov/solar-activity/en/' },
+  auroras: { label: 'NASA Science — Auroras', href: 'https://science.nasa.gov/sun/auroras/' },
+  spaceWeather: { label: 'NOAA — Space Weather Prediction Center', href: 'https://www.swpc.noaa.gov/' },
+  constellations: { label: 'NASA Space Place — Constellations', href: 'https://spaceplace.nasa.gov/constellations/en/' },
+  blackHoles: { label: 'NASA Science — Black Holes', href: 'https://science.nasa.gov/universe/black-holes/' },
+  blackHoleTrip: { label: 'NASA Science — Black Hole Visualization', href: 'https://science.nasa.gov/universe/black-holes/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/' },
+  galaxies: { label: 'NASA Science — Galaxies', href: 'https://science.nasa.gov/universe/galaxies/' },
+  bigBang: { label: 'NASA Space Place — The Big Bang', href: 'https://spaceplace.nasa.gov/big-bang/en/' },
+  lightYear: { label: 'NASA Space Place — Light-Year', href: 'https://spaceplace.nasa.gov/light-year/en/' },
+  gravity: { label: 'NASA Space Place — Gravity', href: 'https://spaceplace.nasa.gov/what-is-gravity/en/' },
+  sound: { label: 'NASA — Black Hole Sonifications', href: 'https://www.nasa.gov/universe/new-nasa-black-hole-sonifications-with-a-remix/' },
+  exoplanets: { label: 'NASA Science — Exoplanets', href: 'https://science.nasa.gov/exoplanets/' },
+  lifeSearch: { label: 'NASA Science — Search for Life', href: 'https://science.nasa.gov/exoplanets/search-for-life/' },
+  planets: { label: 'NASA Science — Planets', href: 'https://science.nasa.gov/solar-system/planets/' },
+  mercury: { label: 'NASA Science — Mercury Facts', href: 'https://science.nasa.gov/mercury/facts/' },
+  venus: { label: 'NASA Science — Venus Facts', href: 'https://science.nasa.gov/venus/venus-facts/' },
+  earth: { label: 'NASA Science — Earth Facts', href: 'https://science.nasa.gov/earth/facts/' },
+  days: { label: 'NASA Space Place — How Long Is a Day?', href: 'https://spaceplace.nasa.gov/days/en/' },
+  blueSky: { label: 'NASA Space Place — Why Is the Sky Blue?', href: 'https://spaceplace.nasa.gov/blue-sky/en/' },
+  seasons: { label: 'NASA Space Place — Seasons', href: 'https://spaceplace.nasa.gov/seasons/en/' },
+  mars: { label: 'NASA Science — Mars Facts', href: 'https://science.nasa.gov/mars/facts/' },
+  perseverance: { label: 'NASA Science — Perseverance Rover', href: 'https://science.nasa.gov/mission/mars-2020-perseverance/' },
+  jupiter: { label: 'NASA Science — Jupiter Facts', href: 'https://science.nasa.gov/jupiter/jupiter-facts/' },
+  europa: { label: 'NASA Science — Europa Facts', href: 'https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/' },
+  saturn: { label: 'NASA Science — Saturn Facts', href: 'https://science.nasa.gov/saturn/facts/' },
+  uranus: { label: 'NASA Science — Uranus Facts', href: 'https://science.nasa.gov/uranus/facts/' },
+  neptune: { label: 'NASA Science — Neptune Facts', href: 'https://science.nasa.gov/neptune/neptune-facts/' },
+  pluto: { label: 'NASA Science — Pluto Facts', href: 'https://science.nasa.gov/dwarf-planets/pluto/facts/' },
+  moon: { label: 'NASA Science — Moon Facts', href: 'https://science.nasa.gov/moon/facts/' },
+  moonPhases: { label: 'NASA Science — Moon Phases', href: 'https://science.nasa.gov/moon/moon-phases/' },
+  tides: { label: 'NASA Science — Tides', href: 'https://science.nasa.gov/moon/tides/' },
+  eclipses: { label: 'NASA Space Place — Eclipses', href: 'https://spaceplace.nasa.gov/eclipses/en/' },
+  eclipseSafety: { label: 'NASA Science — Eclipse Safety', href: 'https://science.nasa.gov/eclipses/safety/' },
+  apollo11: { label: 'NASA — One Giant Leap for Mankind', href: 'https://www.nasa.gov/history/july-20-1969-one-giant-leap-for-mankind/' },
+  artemis3: { label: 'NASA — Artemis III', href: 'https://www.nasa.gov/mission/artemis-iii/' },
+  asteroids: { label: 'NASA Science — Asteroid Facts', href: 'https://science.nasa.gov/solar-system/asteroids/facts/' },
+  impacts: { label: 'NASA CNEOS — Target Earth', href: 'https://cneos.jpl.nasa.gov/about/target_earth.html' },
+  planetaryDefense: { label: 'NASA Science — Planetary Defense', href: 'https://science.nasa.gov/planetary-defense/' },
+  comets: { label: 'NASA Science — Comet Facts', href: 'https://science.nasa.gov/solar-system/comets/facts/' },
+  meteors: { label: 'NASA Science — Meteors and Meteorites', href: 'https://science.nasa.gov/solar-system/meteors-meteorites/facts/' },
+  telescopes: { label: 'NASA Space Place — How Telescopes Work', href: 'https://spaceplace.nasa.gov/telescopes/en/' },
+  webb: { label: 'NASA Science — Webb Telescope', href: 'https://science.nasa.gov/mission/webb/' },
+  hubble: { label: 'NASA Science — Hubble Telescope', href: 'https://science.nasa.gov/mission/hubble/' },
+  station: { label: 'NASA — Station Facts', href: 'https://www.nasa.gov/international-space-station/space-station-facts-and-figures/' },
+  microgravity: { label: 'NASA — What Is Microgravity?', href: 'https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/' },
+  spacesuit: { label: 'NASA — What Is a Spacesuit?', href: 'https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacesuit-grades-k-4/' },
+  becomeAstronaut: { label: 'NASA — Become an Astronaut', href: 'https://www.nasa.gov/humans-in-space/astronauts/become-an-astronaut/' },
+  livingInSpace: { label: 'NASA — Living and Working in Space', href: 'https://www.nasa.gov/wp-content/uploads/2015/05/167746main_fs_livingandworkinginspace508c.pdf' },
+  crewSystems: { label: 'NASA — Crew Systems', href: 'https://www.nasa.gov/reference/crew-systems/' },
+  rocket: { label: 'NASA — What Is a Rocket?', href: 'https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-rocket-grades-k-4/' },
+  satellite: { label: 'NASA Space Place — What Is a Satellite?', href: 'https://spaceplace.nasa.gov/satellite/en/' },
+  voyager: { label: 'NASA Science — Voyager', href: 'https://science.nasa.gov/mission/voyager/' },
+} satisfies Record<string, SolarBotSource>
 
-const SOURCES: SolarBotSource[] = [
-  {
-    id: 'nasa-stars',
-    label: 'NASA Science — Stars',
-    href: 'https://science.nasa.gov/universe/stars/',
-    organization: 'NASA',
-    fact: 'Les étoiles produisent leur énergie par fusion nucléaire et évoluent différemment selon leur masse.',
-    keywords: ['etoile', 'soleil', 'fusion', 'supernova', 'naissance', 'brillent', 'star', 'shine', 'born'],
-  },
-  {
-    id: 'nasa-black-holes',
-    label: 'NASA Science — Black Holes',
-    href: 'https://science.nasa.gov/universe/black-holes/',
-    organization: 'NASA',
-    fact: 'Un trou noir est une concentration de matière dont la gravité empêche la lumière de s’échapper au-delà de son horizon.',
-    keywords: ['trou noir', 'horizon', 'singularite', 'spaghettification', 'black hole', 'singularity'],
-  },
-  {
-    id: 'nasa-planets',
-    label: 'NASA Science — Planets',
-    href: 'https://science.nasa.gov/solar-system/planets/',
-    organization: 'NASA',
-    fact: 'Le Système solaire compte huit planètes reconnues, rocheuses près du Soleil et géantes plus loin.',
-    keywords: ['planete', 'mercure', 'venus', 'terre', 'jupiter', 'saturne', 'uranus', 'neptune', 'systeme solaire', 'planet', 'mercury', 'earth', 'saturn', 'solar system'],
-  },
-  {
-    id: 'nasa-mars',
-    label: 'NASA Science — Mars Facts',
-    href: 'https://science.nasa.gov/mars/facts/',
-    organization: 'NASA',
-    fact: 'Mars est une planète rocheuse froide dont les rovers étudient l’histoire géologique et l’habitabilité passée.',
-    keywords: ['mars', 'perseverance', 'curiosity', 'rover', 'planete rouge', 'red planet'],
-  },
-  {
-    id: 'nasa-moon',
-    label: 'NASA Science — Moon Phases',
-    href: 'https://science.nasa.gov/moon/moon-phases/',
-    organization: 'NASA',
-    fact: 'Les phases de la Lune viennent de la portion de sa moitié éclairée par le Soleil que nous voyons depuis la Terre.',
-    keywords: ['lune', 'phase', 'croissant', 'pleine lune', 'apollo', 'armstrong', 'moon', 'crescent', 'full moon'],
-  },
-  {
-    id: 'nasa-sun',
-    label: 'NASA Science — Sun Facts',
-    href: 'https://science.nasa.gov/sun/facts/',
-    organization: 'NASA',
-    fact: 'Le Soleil est une étoile de 4,5 milliards d’années dont la gravité maintient le Système solaire ensemble.',
-    keywords: ['soleil', 'solaire', 'heliophysique', 'eruption', 'vent solaire', 'sun', 'solar flare', 'solar wind'],
-  },
-  {
-    id: 'noaa-space-weather',
-    label: 'NOAA — Space Weather Prediction Center',
-    href: 'https://www.swpc.noaa.gov/',
-    organization: 'NOAA',
-    fact: 'La météo spatiale décrit les conditions variables produites par le Soleil dans l’espace proche de la Terre.',
-    keywords: ['meteo spatiale', 'aurore', 'vent solaire', 'tempete solaire', 'indice kp', 'space weather', 'aurora', 'northern lights', 'solar storm', 'kp index'],
-  },
-  {
-    id: 'nasa-galaxies',
-    label: 'NASA Science — Galaxies',
-    href: 'https://science.nasa.gov/universe/galaxies/',
-    organization: 'NASA',
-    fact: 'Une galaxie rassemble des étoiles, du gaz, de la poussière et de la matière noire liés par la gravité.',
-    keywords: ['galaxie', 'voie lactee', 'andromede', 'univers', 'galaxy', 'milky way', 'andromeda', 'universe'],
-  },
-  {
-    id: 'nasa-exoplanets',
-    label: 'NASA Science — Exoplanets',
-    href: 'https://science.nasa.gov/exoplanets/',
-    organization: 'NASA',
-    fact: 'Une exoplanète est une planète qui tourne autour d’une étoile autre que le Soleil.',
-    keywords: ['exoplanete', 'transit', 'monde lointain', 'vie extraterrestre', 'habitable', 'exoplanet', 'alien life'],
-  },
-  {
-    id: 'nasa-iss',
-    label: 'NASA — Station Facts',
-    href: 'https://www.nasa.gov/international-space-station/space-station-facts-and-figures/',
-    organization: 'NASA',
-    fact: 'La Station spatiale internationale est un laboratoire habité qui fait environ seize orbites de la Terre par jour.',
-    keywords: ['iss', 'station spatiale', 'astronaute', 'orbite terrestre', 'apesanteur', 'space station', 'astronaut', 'weightless', 'float'],
-  },
-  {
-    id: 'nasa-light',
-    label: 'NASA Science — Sensing the Universe',
-    href: 'https://science.nasa.gov/universe/sensing-the-universe/',
-    organization: 'NASA',
-    fact: 'Les télescopes étudient plusieurs formes de lumière pour révéler des phénomènes invisibles à nos yeux.',
-    keywords: ['lumiere', 'telescope', 'spectre', 'infrarouge', 'ultraviolet', 'rayon x', 'webb', 'hubble', 'light', 'infrared', 'x-ray'],
-  },
-]
-
-const DEFAULT_SOURCE_IDS = ['nasa-planets', 'nasa-stars']
-
-function normalize(value: string) {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-}
-
-export function selectSolarBotSources(question: string, limit = 3): SolarBotSource[] {
-  const normalizedQuestion = normalize(question)
-  const matches = SOURCES
-    .map((source) => ({
-      source,
-      score: source.keywords.reduce((total, keyword) => total + (normalizedQuestion.includes(normalize(keyword)) ? 1 : 0), 0),
-    }))
-    .filter(({ score }) => score > 0)
-    .sort((left, right) => right.score - left.score)
-    .map(({ source }) => source)
-
-  const selected = matches.length > 0
-    ? matches
-    : DEFAULT_SOURCE_IDS.map(id => SOURCES.find(source => source.id === id)).filter((source): source is SolarBotSource => Boolean(source))
-
-  return selected.slice(0, Math.max(1, Math.min(limit, 3)))
-}
-
-export function toPublicSolarBotSources(sources: SolarBotSource[]): PublicSolarBotSource[] {
-  return sources.map(({ id, label, href, organization }) => ({ id, label, href, organization }))
-}
-
-export function formatSolarBotSourceContext(sources: SolarBotSource[]): string {
-  return sources
-    .map((source, index) => `[${index + 1}] ${source.label} (${source.organization})\nRepère vérifié : ${source.fact}\nURL : ${source.href}`)
-    .join('\n\n')
-}
+export type SolarBotSourceId = keyof typeof SOLARBOT_SOURCES

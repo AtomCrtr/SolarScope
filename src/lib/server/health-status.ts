@@ -8,14 +8,13 @@ export type ServiceHealthSources = {
   xray: boolean
   flares: boolean
   apod: boolean
-  gemini: boolean
 }
 
 const MINIMUM_HEALTHY_SCIENTIFIC_SOURCES = 5
 
 export function summarizeServiceHealth(sources: ServiceHealthSources) {
   const allAvailable = Object.values(sources).every(Boolean)
-  const healthyScientificSources = Object.entries(sources).filter(([name, available]) => name !== 'gemini' && available).length
+  const healthyScientificSources = Object.values(sources).filter(Boolean).length
   const operational = healthyScientificSources >= MINIMUM_HEALTHY_SCIENTIFIC_SOURCES
 
   return {

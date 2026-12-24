@@ -28,7 +28,7 @@ const COPY = {
     safetyTitle: 'Données, publicité et sécurité',
     safety: [
       'Le passeport spatial est enregistré seulement dans le navigateur de l’appareil. SolarScope ne crée pas de profil enfant. Pour continuer sur un autre appareil, un code de 9 caractères suffit, sans compte. Les données scientifiques viennent de sources affichées dans les pages ; leur fraîcheur peut varier et une valeur indisponible doit être comprise comme telle.',
-      'SolarBot rappelle de ne pas partager de nom, école, adresse, téléphone ou e-mail. Pour une information importante, vérifiez toujours la source scientifique liée.',
+      'SolarBot n’est pas une intelligence artificielle : il choisit parmi des réponses déjà écrites, et les questions ne quittent pas l’appareil. Il rappelle de ne pas partager de nom, école, adresse, téléphone ou e-mail. Pour une information importante, vérifiez toujours la source scientifique liée.',
     ],
   },
   en: {
@@ -55,7 +55,7 @@ const COPY = {
     safetyTitle: 'Data, advertising and safety',
     safety: [
       'The space passport is saved only in the device’s browser. SolarScope creates no child profile. To carry on on another device, a 9-character code is enough, with no account. Scientific data comes from the sources shown on each page; how fresh it is may vary, and an unavailable value should be understood as such.',
-      'SolarBot reminds children not to share their name, school, address, phone number or email. For important information, always check the linked scientific source.',
+      'SolarBot is not an artificial intelligence: it chooses from answers already written, and the questions never leave the device. It reminds children not to share their name, school, address, phone number or email. For important information, always check the linked scientific source.',
     ],
   },
 }

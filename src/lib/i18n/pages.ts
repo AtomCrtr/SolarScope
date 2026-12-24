@@ -61,8 +61,8 @@ export const PAGES: Record<string, Record<SiteLocale, PageText>> = {
     en: { title: 'Space quiz', description: 'Test what you understood with questions suited to your level.' },
   },
   '/solarbot': {
-    fr: { title: 'SolarBot', description: 'Pose une question sur l’espace et reçois une réponse courte avec les mots expliqués.' },
-    en: { title: 'SolarBot', description: 'Ask a question about space and get a short answer with the words explained.' },
+    fr: { title: 'SolarBot', description: 'Pose une question sur l’espace et lis une réponse courte, préparée à partir de sources officielles.' },
+    en: { title: 'SolarBot', description: 'Ask a question about space and read a short answer, prepared from official sources.' },
   },
   '/passeport': {
     fr: { title: 'Mon passeport spatial', description: 'Les missions découvertes sur SolarScope, enregistrées uniquement sur cet appareil.' },

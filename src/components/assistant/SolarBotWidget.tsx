@@ -3,29 +3,29 @@
 import { Fragment, useState, useRef, useEffect } from 'react'
 import SpaceIcon from '@/components/ui/SpaceIcon'
 
-import SolarBotSourceLinks, { SolarBotReliabilityNote } from '@/components/assistant/SolarBotSourceLinks'
-import type { PublicSolarBotSource } from '@/lib/content/solarbot-sources'
-import SolarBotStatus, { useSolarBotStatus } from '@/components/assistant/SolarBotStatus'
-import { askSolarBot } from '@/components/assistant/ask-solarbot'
+import SolarBotSourceLinks from '@/components/assistant/SolarBotSourceLinks'
+import type { SolarBotSource } from '@/lib/content/solarbot-sources'
 import { useSiteLocale } from '@/components/layout/LanguageToggle'
 
 interface Message {
     role: 'user' | 'bot'
     text: string
-    sources?: PublicSolarBotSource[]
-    degraded?: boolean
+    sources?: SolarBotSource[]
 }
+
+/** The prepared answers are only downloaded when the chat is opened. */
+const loadAnswers = () => import('@/lib/content/solarbot')
 
 const COPY = {
     fr: {
         quick: ['Pourquoi les étoiles brillent ?', 'C’est quoi un trou noir ?', 'Vie sur Mars ?', 'Combien de planètes ?'],
-        welcome: 'Salut ! Je suis SolarBot.\nPose-moi n’importe quelle question sur l’espace !', tip: 'Pose-moi une question !',
+        welcome: 'Salut ! Je suis SolarBot.\nPose-moi une question sur l’espace : je choisis parmi mes réponses préparées.', offline: 'Je n’arrive pas à ouvrir mes réponses. Vérifie ta connexion Internet et réessaie.', badge: 'Réponses préparées, sans IA', tip: 'Pose-moi une question !',
         open: 'Ouvrir SolarBot', close: 'Fermer SolarBot', dialog: 'Discussion avec SolarBot', clear: 'Effacer la conversation', clearTitle: 'Effacer',
         privacy: 'Garde ton nom, ton école, ton adresse, ton téléphone et ton e-mail pour toi.', placeholder: 'Ta question sur l’espace…', inputLabel: 'Question pour SolarBot', send: 'Envoyer la question',
     },
     en: {
         quick: ['Why do stars shine?', 'What is a black hole?', 'Life on Mars?', 'How many planets?'],
-        welcome: 'Hi! I am SolarBot.\nAsk me any question about space!', tip: 'Ask me a question!',
+        welcome: 'Hi! I am SolarBot.\nAsk me a question about space: I choose from my prepared answers.', offline: 'I cannot open my answers. Check your internet connection and try again.', badge: 'Prepared answers, no AI', tip: 'Ask me a question!',
         open: 'Open SolarBot', close: 'Close SolarBot', dialog: 'Chat with SolarBot', clear: 'Clear the conversation', clearTitle: 'Clear',
         privacy: 'Keep your name, school, address, phone number and email to yourself.', placeholder: 'Your question about space…', inputLabel: 'Question for SolarBot', send: 'Send the question',
     },
@@ -51,7 +51,6 @@ function FormattedText({ text }: { text: string }) {
 export default function SolarBotWidget() {
     const locale = useSiteLocale()
     const t = COPY[locale]
-    const { status, updateFromAnswer } = useSolarBotStatus()
     const [open, setOpen] = useState(false)
     // The welcome message is not stored: it follows the page language.
     const [conversation, setConversation] = useState<Message[]>([])
@@ -59,16 +58,20 @@ export default function SolarBotWidget() {
     const [input, setInput] = useState('')
     const [loading, setLoading] = useState(false)
     const [pulse, setPulse] = useState(true)
-    const bottomRef = useRef<HTMLDivElement>(null)
+    const messagesRef = useRef<HTMLDivElement>(null)
     const inputRef = useRef<HTMLInputElement>(null)
 
     useEffect(() => {
-        if (open) bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+        // Show the last question and the start of its answer: a long answer is read from the top.
+        const panel = messagesRef.current
+        const question = panel?.children[conversation.findLastIndex(message => message.role === 'user') + 1]
+        if (open && panel && question) panel.scrollBy({ top: question.getBoundingClientRect().top - panel.getBoundingClientRect().top - 8, behavior: 'smooth' })
     }, [conversation, open])
 
     useEffect(() => {
         if (!open) return
         inputRef.current?.focus()
+        loadAnswers().catch(() => {})
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') setOpen(false)
         }
@@ -83,9 +86,8 @@ export default function SolarBotWidget() {
         const userMsg: Message = { role: 'user', text: q }
         setConversation(prev => [...prev, userMsg])
         setLoading(true)
-        const answer = await askSolarBot(q, conversation, locale)
-        updateFromAnswer(answer.status)
-        setConversation(prev => [...prev, { role: 'bot', text: answer.text, sources: answer.sources, degraded: answer.degraded }])
+        const answer = await loadAnswers().then(({ answerSolarBot }) => answerSolarBot(q, locale)).catch(() => ({ text: t.offline, sources: [] }))
+        setConversation(prev => [...prev, { role: 'bot', text: answer.text, sources: answer.sources }])
         setLoading(false)
     }
 
@@ -158,7 +160,7 @@ export default function SolarBotWidget() {
                             }}><SpaceIcon name="robot" size={18} className="inline-icon" /></div>
                             <div style={{ flex: 1 }}>
                                 <div style={{ color: 'var(--text)', fontWeight: 700, fontSize: '0.9rem', fontFamily: 'var(--font-display)' }}>SolarBot</div>
-                                <SolarBotStatus status={status} compact />
+                                <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t.badge}</div>
                             </div>
                             <button onClick={() => setConversation([])} aria-label={t.clear} title={t.clearTitle} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.8rem', padding: '4px' }}><SpaceIcon name="trash" size={18} className="inline-icon" /></button>
                         </div>
@@ -168,7 +170,7 @@ export default function SolarBotWidget() {
                         </p>
 
                         {/* Messages */}
-                        <div aria-live="polite" aria-busy={loading} style={{ flex: 1, overflowY: 'auto', padding: '0.875rem', display: 'flex', flexDirection: 'column', gap: '0.625rem', maxHeight: 280 }}>
+                        <div ref={messagesRef} aria-live="polite" aria-busy={loading} style={{ flex: 1, overflowY: 'auto', padding: '0.875rem', display: 'flex', flexDirection: 'column', gap: '0.625rem', maxHeight: 280 }}>
                             {messages.map((msg, i) => (
                                 <div key={i} style={{ display: 'flex', gap: '0.5rem', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start' }}>
                                     {msg.role === 'bot' && (
@@ -182,7 +184,6 @@ export default function SolarBotWidget() {
                                             border: msg.role === 'bot' ? '1px solid rgba(255,255,255,0.06)' : 'none',
                                             color: 'var(--text)', fontSize: '0.82rem', lineHeight: 1.65,
                                         }}><FormattedText text={msg.text} /></div>
-                                        {msg.role === 'bot' && <SolarBotReliabilityNote degraded={msg.degraded} compact />}
                                         {msg.role === 'bot' && <SolarBotSourceLinks sources={msg.sources} compact />}
                                     </div>
                                 </div>
@@ -197,7 +198,6 @@ export default function SolarBotWidget() {
                                     </div>
                                 </div>
                             )}
-                            <div ref={bottomRef} />
                         </div>
 
                         {/* Quick questions */}
@@ -221,7 +221,7 @@ export default function SolarBotWidget() {
                                 placeholder={t.placeholder}
                                 aria-label={t.inputLabel}
                                 aria-describedby="solarbot-privacy-tip"
-                                maxLength={1000}
+                                maxLength={300}
                                 disabled={loading}
                                 style={{
                                     flex: 1, padding: '0.5rem 0.75rem', borderRadius: 10, fontSize: '0.82rem',

@@ -32,7 +32,7 @@ La version actuelle est une refonte importante, pas un simple changement visuel 
 | Données copiées dans PostgreSQL/Railway par lots | Sources interrogées côté serveur, normalisées et mises en cache selon leur cadence |
 | Navigation orientée analyse de données | Parcours éducatifs par âge, missions et passeport spatial |
 | Pages surtout statiques | Données spatiales évolutives, 3D, PWA et fonctionnement dégradé explicite |
-| Assistant Gemini expérimental | SolarBot limité, sourcé, protégé et doté d’un mode de secours local |
+| Assistant Gemini expérimental | SolarBot sans IA : réponses préparées et sourcées, affichées sans quitter le navigateur |
 | Validation manuelle | CI, tests unitaires, tests Playwright, accessibilité et contrôles de production |
 
 Cette évolution conserve l’ADN data du projet initial tout en le transformant en produit web maintenable, documenté et pensé pour un public réel.
@@ -115,9 +115,9 @@ flowchart LR
   adapters --> validation["Validation · normalisation · délais maximum"]
   validation --> cache["Cache Next.js · CDN · stale-while-revalidate"]
   cache --> pages["Pages, graphiques et visualisations"]
-  gemini["Gemini"] --> solarbot["SolarBot sourcé + mode de secours"]
+  answers["Réponses et histoires préparées"] --> solarbot["SolarBot, dans le navigateur"]
   redis["Upstash Redis"] --> limits["Limitation distribuée des requêtes"]
-  limits --> solarbot
+  limits --> adapters
   browser["localStorage du navigateur"] --> passport["Passeport, quiz, langue et préférences"]
 ```
 
@@ -149,7 +149,6 @@ Lorsqu’une source distante ne répond pas, SolarScope affiche soit la dernièr
 | [Launch Library 2](https://thespacedevs.com/llapi) · [Space Launch Now](https://spacelaunchnow.app/) | Prochains lancements spatiaux et leur fiche |
 | [Nominatim / OpenStreetMap](https://nominatim.org/) | Nom de la zone d’observation à partir d’une position |
 | [Solar System Scope](https://www.solarsystemscope.com/textures/) | Textures 3D de Jupiter, Saturne et Neptune (CC BY 4.0) |
-| [Google Gemini](https://ai.google.dev/) | Réponses optionnelles de SolarBot, avec repli local |
 
 Les faits stables et les données en direct sont distingués dans le code par un [registre de sources](src/lib/data/source-registry.ts). Chaque donnée importante peut afficher sa provenance, sa date de vérification et son comportement en cas d’indisponibilité.
 
@@ -159,7 +158,7 @@ Les faits stables et les données en direct sont distingués dans le code par un
 - **Interface** : CSS responsive, animations CSS (respectent « réduire les animations »), composants accessibles
 - **3D** : Three.js, React Three Fiber et Drei
 - **Données** : routes serveur Next.js, validation des réponses et cache par source
-- **IA** : Gemini côté serveur, réponses de secours, sources et garde-fous enfants
+- **SolarBot** : réponses préparées à partir de pages NASA et NOAA, sans IA ni envoi des questions
 - **Protection** : CSP, en-têtes HTTP, taille maximale des requêtes, délais et quotas Upstash
 - **Qualité** : ESLint, TypeScript, Vitest, Playwright et axe-core
 - **Déploiement** : Vercel, cron de rafraîchissement et GitHub Actions
@@ -169,8 +168,8 @@ Les faits stables et les données en direct sont distingués dans le code par un
 - Aucun compte enfant n’est demandé.
 - La progression et le carnet d’observation restent sur l’appareil et peuvent être effacés depuis le site.
 - Les statistiques de visite (Vercel Web Analytics) sont anonymes, sans cookie, et ne gardent ni les paramètres d’adresse ni les ancres.
-- SolarBot demande de ne jamais partager nom, adresse, école, téléphone ou e-mail.
-- Les clés NASA, Gemini, Redis et cron restent exclusivement côté serveur.
+- SolarBot répond dans le navigateur : les questions ne sont ni envoyées ni enregistrées. Il rappelle de ne jamais partager nom, adresse, école, téléphone ou e-mail.
+- Les clés NASA, Redis et cron restent exclusivement côté serveur.
 - La politique complète est disponible sur la page [Confidentialité](https://solar-scope.vercel.app/confidentialite).
 
 SolarScope est un projet éducatif indépendant et n’est pas un site officiel de la NASA, de l’ESA, du CNES ou de la NOAA.
