@@ -59,6 +59,7 @@ export default function SolarBotWidget() {
     const [loading, setLoading] = useState(false)
     const messagesRef = useRef<HTMLDivElement>(null)
     const inputRef = useRef<HTMLInputElement>(null)
+    const rootRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
         // Show the last question and the start of its answer: a long answer is read from the top.
@@ -74,8 +75,16 @@ export default function SolarBotWidget() {
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') setOpen(false)
         }
+        // The conversation is kept: opening SolarBot again shows it.
+        const onPointerDown = (event: PointerEvent) => {
+            if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
+        }
         document.addEventListener('keydown', onKeyDown)
-        return () => document.removeEventListener('keydown', onKeyDown)
+        document.addEventListener('pointerdown', onPointerDown)
+        return () => {
+            document.removeEventListener('keydown', onKeyDown)
+            document.removeEventListener('pointerdown', onPointerDown)
+        }
     }, [open])
 
     const send = async (text?: string) => {
@@ -91,30 +100,19 @@ export default function SolarBotWidget() {
     }
 
     return (
-        <>
-            {/* Floating bubble button */}
-            <div className="solarbot-launcher" style={{ position: 'fixed', bottom: '1.5rem', right: '1.5rem', zIndex: 1000 }}>
-                <button className="solarbot-toggle" onClick={() => setOpen(!open)} style={{
-                        width: 58, height: 58, borderRadius: '50%',
-                        background: 'var(--sun)',
-                        border: 'none', cursor: 'pointer', fontSize: '1.6rem',
-                        boxShadow: '0 6px 24px rgba(255,138,61,0.35), 0 4px 20px rgba(0,0,0,0.4)',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        position: 'relative',
-                    }} aria-label={open ? t.close : t.open} aria-expanded={open} aria-controls="solarbot-dialog">
-                    {open ? '✕' : <SpaceIcon name="robot" size={26} />}
-                </button>
-            </div>
+        <div className="solarbot-launcher" ref={rootRef}>
+            <button type="button" className="solarbot-toggle" onClick={() => setOpen(!open)} aria-label={open ? t.close : t.open} aria-expanded={open} aria-controls="solarbot-dialog">
+                <SpaceIcon name="robot" size={22} /><span aria-hidden="true">SolarBot</span>
+            </button>
 
             {/* Chat panel */}
             <>
                 {open && (
                     <div className="solarbot-dialog motion-enter" id="solarbot-dialog" role="dialog" aria-label={t.dialog} style={{
-                            position: 'fixed', bottom: '5.5rem', right: '1.5rem', zIndex: 999,
-                            width: 340, maxWidth: 'calc(100vw - 2rem)',
-                            background: 'rgba(11,16,38,0.97)',
+                            position: 'absolute', top: 'calc(100% + 0.75rem)', right: 0,
+                            width: 340, maxHeight: 'calc(100dvh - var(--navbar-h) - 1rem)',
+                            background: '#0b1026',
                             border: '1px solid var(--orbit)',
-                            backdropFilter: 'blur(24px)',
                             borderRadius: '1.25rem',
                             boxShadow: '0 12px 48px rgba(0,0,0,0.6)',
                             overflow: 'hidden',
@@ -145,7 +143,7 @@ export default function SolarBotWidget() {
                         </p>
 
                         {/* Messages */}
-                        <div ref={messagesRef} aria-live="polite" aria-busy={loading} style={{ flex: 1, overflowY: 'auto', padding: '0.875rem', display: 'flex', flexDirection: 'column', gap: '0.625rem', maxHeight: 280 }}>
+                        <div ref={messagesRef} aria-live="polite" aria-busy={loading} style={{ flex: 1, overflowY: 'auto', padding: '0.875rem', display: 'flex', flexDirection: 'column', gap: '0.625rem', minHeight: 80, maxHeight: 280 }}>
                             {messages.map((msg, i) => (
                                 <div key={i} style={{ display: 'flex', gap: '0.5rem', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start' }}>
                                     {msg.role === 'bot' && (
@@ -214,9 +212,8 @@ export default function SolarBotWidget() {
             </>
 
             <style>{`
-        @keyframes ping { 0% { transform: scale(1); opacity: 1; } 75%, 100% { transform: scale(1.8); opacity: 0; } }
         @keyframes botBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
       `}</style>
-        </>
+        </div>
     )
 }

@@ -84,9 +84,9 @@ function BzBar({ bz, bt, en }: { bz: number; bt: number; en: boolean }) {
 
 /* ─── X-ray chart sparkline ─── */
 function XraySparkline({ history, en }: { history: number[]; en: boolean }) {
-    if (!history.length) return null
+    if (history.length < 2) return null
     const max = Math.max(...history, 1e-8)
-    const w = 320, h = 60
+    const w = 320, h = 110
     const points = history.map((v, i) => {
         const x = (i / (history.length - 1)) * w
         const logV = Math.log10(Math.max(v, 1e-9))
@@ -100,35 +100,40 @@ function XraySparkline({ history, en }: { history: number[]; en: boolean }) {
 
     return (
         <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem', alignItems: 'center' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.25rem 0.75rem', justifyContent: 'space-between', marginBottom: '0.4rem', alignItems: 'center' }}>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{en ? 'GOES X-rays (6h)' : 'Rayons X GOES (6h)'}</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     <span style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: '1.2rem', color: currentFlare.color }}>{currentFlare.label}</span>
                     <span style={{ fontSize: '0.75rem', color: currentFlare.color, background: currentFlare.bg, padding: '1px 7px', borderRadius: 99, border: `1px solid ${currentFlare.color}30` }}>{en ? 'Flare class' : 'Classe d’éruption'}</span>
                 </div>
             </div>
-            <div style={{ background: 'rgba(255,255,255,0.02)', borderRadius: '0.5rem', padding: '0.5rem', overflow: 'hidden' }}>
-                <svg role="img" aria-label={en ? 'Solar X-rays over the last six hours' : 'Évolution des rayons X solaires sur six heures'} width="100%" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ display: 'block', height: 60 }}>
+            <div style={{ background: 'rgba(255,255,255,0.02)', borderRadius: '0.5rem', padding: '0.75rem 0.5rem', display: 'flex', gap: '0.5rem' }}>
+                <svg role="img" aria-label={en ? 'Solar X-rays over the last six hours' : 'Évolution des rayons X solaires sur six heures'} width="100%" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ display: 'block', height: h, flex: 1, minWidth: 0 }}>
                     {/* Grid lines */}
                     {[1e-8, 1e-7, 1e-6, 1e-5, 1e-4].map((v, i) => {
                         const logV = Math.log10(v)
                         const logMin = Math.log10(1e-9)
                         const logMax = Math.log10(Math.max(max, 1e-4))
                         const y = h - ((logV - logMin) / (logMax - logMin)) * h
-                        const cls = ['A', 'B', 'C', 'M', 'X'][i]
                         const clr = ['#06b6d4', '#22c55e', '#eab308', '#f97316', '#f87171'][i]
                         return (
                             <g key={v}>
                                 <line x1={0} y1={y} x2={w} y2={y} stroke={clr} strokeOpacity={0.15} strokeDasharray="3 3" />
-                                <text x={w - 2} y={y - 2} fontSize={7} fill={clr} textAnchor="end" opacity={0.5}>{cls}</text>
                             </g>
                         )
                     })}
                     {/* Fill */}
                     <polyline points={`0,${h} ${points} ${w},${h}`} fill={`${currentFlare.color}18`} />
                     {/* Line */}
-                    <polyline points={points} fill="none" stroke={currentFlare.color} strokeWidth={1.5} />
+                    <polyline points={points} fill="none" stroke={currentFlare.color} strokeWidth={2} vectorEffect="non-scaling-stroke" />
                 </svg>
+                {/* Outside the drawing, which is stretched to the card and would distort the letters. */}
+                <div aria-hidden="true" className="xray-classes" style={{ height: h }}>
+                    {['A', 'B', 'C', 'M', 'X'].map((cls, i) => {
+                        const share = (i + 1) / (Math.log10(Math.max(max, 1e-4)) + 9)
+                        return <span key={cls} style={{ bottom: `${share * 100}%`, color: ['#22d3ee', '#4ade80', '#facc15', '#fb923c', '#f87171'][i] }}>{cls}</span>
+                    })}
+                </div>
             </div>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginTop: '0.35rem' }}>{currentFlare.danger}</p>
         </div>

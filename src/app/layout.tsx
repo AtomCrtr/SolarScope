@@ -3,7 +3,6 @@ import { Atkinson_Hyperlegible, Caveat, Fredoka, JetBrains_Mono } from 'next/fon
 import './globals.css'
 import Navbar from '@/components/layout/Navbar'
 import StarField from '@/components/layout/StarField'
-import SolarBotWidgetBoundary from '@/components/assistant/SolarBotWidgetBoundary'
 import Footer from '@/components/layout/Footer'
 import MobileTabBar from '@/components/layout/MobileTabBar'
 import Breadcrumb from '@/components/layout/Breadcrumb'
@@ -83,7 +82,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <MobileTabBar />
-        <SolarBotWidgetBoundary />
         <ServiceWorkerRegistration />
         <PrivacyAnalytics />
         </LanguageScope>
