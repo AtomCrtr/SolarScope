@@ -2,6 +2,7 @@
 
 import Link from '@/components/ui/LocaleLink'
 import { useState, useEffect, useRef } from 'react'
+import SolarBotWidgetBoundary from '@/components/assistant/SolarBotWidgetBoundary'
 import LanguageToggle, { useSiteLocale, usePagePath } from '@/components/layout/LanguageToggle'
 import SpaceIcon, { type SpaceIconName } from '@/components/ui/SpaceIcon'
 
@@ -300,6 +301,7 @@ export default function Navbar() {
 
                     {/* ── Right slot: language + mobile hamburger ── */}
                     <div className="site-navbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
+                        <SolarBotWidgetBoundary />
                         <LanguageToggle />
                         {/* Mobile hamburger — Tailwind lg:hidden hides it on ≥1024px */}
                         <button

@@ -140,7 +140,7 @@ Lorsqu’une source distante ne répond pas, SolarScope affiche soit la dernièr
 | [NASA CCMC — DONKI](https://ccmc.gsfc.nasa.gov/DONKI/) | Éruptions solaires des 30 derniers jours |
 | [NASA Images](https://images.nasa.gov/) | Galerie d’images du télescope James-Webb |
 | [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/) | Nombre et catalogue d’exoplanètes confirmées |
-| [NASA Open Data — Meteorite Landings](https://data.nasa.gov/dataset/meteorite-landings) | Météorites trouvées près de chez soi (lu à la demande, sans copie permanente) |
+| [Wikidata](https://www.wikidata.org/) (CC0) et [DBpedia](https://www.dbpedia.org/) (CC BY-SA, d’après Wikipédia) | Carte des météorites : copie du 24 décembre 2026, limitée aux météorites situées au même endroit dans les deux bases |
 | [CelesTrak](https://celestrak.org/) | Orbite de l’ISS pour calculer ses passages visibles |
 | [astronomy-engine](https://github.com/cosinekitty/astronomy) | Lune, planètes visibles et distances calculées dans le navigateur |
 | [NASA Science](https://science.nasa.gov/) | Faits de référence sur les planètes, Mars et Webb |

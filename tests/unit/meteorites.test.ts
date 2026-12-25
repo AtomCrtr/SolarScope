@@ -1,38 +1,42 @@
 import { describe, expect, it } from 'vitest'
-import { distanceKm, meteoritesNear, meteoriteSummary, parseMeteoriteCsv } from '../../src/lib/data/meteorites'
+import { distanceKm, massLabel, METEORITES, meteoriteStory, nearestMeteorites } from '../../src/lib/content/meteorite-catalogue'
 
-const CSV = `name,id,nametype,recclass,mass (g),fall,year,reclat,reclong,GeoLocation
-Aachen,1,Valid,L5,21,Fell,1880,50.775000,6.083330,"(50.775, 6.08333)"
-Ensisheim,10039,Valid,LL6,127000,Fell,1491,47.866670,7.350000,"(47.86667, 7.35)"
-Hoba,11890,Valid,"Iron, IVB",60000000,Found,1920,-19.583330,17.916670,"(-19.58333, 17.91667)"
-Unknown place,99,Valid,H5,10,Found,1999,0.000000,0.000000,"(0.0, 0.0)"
-Future,98,Valid,H5,10,Found,2101,45.0,5.0,"(45.0, 5.0)"
-Old relict,97,Relict,Relict iron,,Found,1950,40.0,3.0,"(40.0, 3.0)"
-`
+const find = (name: string) => METEORITES.find(meteorite => meteorite.en === name)!
 
-describe('NASA meteorite landings', () => {
-  it('parses quoted fields and drops unknown places, relicts and impossible years', () => {
-    const records = parseMeteoriteCsv(CSV, 2026)
-    expect(records.map(record => record.name)).toEqual(['Aachen', 'Ensisheim', 'Hoba', 'Future'])
-    expect(records.find(record => record.name === 'Hoba')?.recclass).toBe('Iron, IVB')
-    expect(records.find(record => record.name === 'Future')?.year).toBeNull()
-    expect(records.find(record => record.name === 'Ensisheim')?.fell).toBe(true)
+describe('meteorite catalogue', () => {
+  it('holds plausible, unique entries', () => {
+    expect(METEORITES.length).toBeGreaterThan(150)
+    expect(new Set(METEORITES.map(m => m.en)).size).toBe(METEORITES.length)
+    for (const m of METEORITES) {
+      expect(Math.abs(m.lat), m.en).toBeLessThanOrEqual(90)
+      expect(Math.abs(m.lon), m.en).toBeLessThanOrEqual(180)
+      expect(m.lat === 0 && m.lon === 0, m.en).toBe(false)
+      if (m.year !== null) expect(m.year <= 2026 && m.year >= 1400, m.en).toBe(true)
+      if (m.massG !== null) expect(m.massG, m.en).toBeGreaterThan(0)
+      expect(`${m.fr} ${m.en}`, m.en).not.toMatch(/m[ée]t[ée]orite/i)
+    }
+  })
+
+  it('puts well-known meteorites in the right place', () => {
+    // Positions the previous hand-made list had wrong by 230 to 400 km.
+    expect(distanceKm(find('Zagami').lat, find('Zagami').lon, 11.73, 7.08)).toBeLessThan(10)
+    expect(distanceKm(find('Karoonda').lat, find('Karoonda').lon, -35.1, 139.92)).toBeLessThan(10)
+    expect(find('Hoba')).toMatchObject({ family: 'iron', massG: 60_000_000 })
+    expect(find('Peekskill').family).toBe('stone')
   })
 
   it('finds the closest meteorites to Strasbourg', () => {
-    const records = parseMeteoriteCsv(CSV, 2026)
-    const near = meteoritesNear(records, 48.6, 7.8, 2)
-    expect(near.nearest.map(item => item.name)).toEqual(['Ensisheim', 'Aachen'])
-    expect(near.nearest[0].distanceKm).toBeLessThan(100)
-    expect(near.within100Km).toBe(1)
-    expect(near.nearest[0]).not.toHaveProperty('lat')
+    const near = nearestMeteorites(48.6, 7.8, 3)
+    expect(near[0].en).toBe('Ensisheim')
+    expect(near[0].km).toBeLessThan(100)
+    expect(near[1].km).toBeGreaterThanOrEqual(near[0].km)
+    expect(Math.round(distanceKm(48.8566, 2.3522, 51.5074, -0.1278))).toBe(344)
   })
 
-  it('summarises the whole collection', () => {
-    const summary = meteoriteSummary(parseMeteoriteCsv(CSV, 2026))
-    expect(summary.total).toBe(4)
-    expect(summary.seenFalling).toBe(2)
-    expect(summary.heaviest[0].name).toBe('Hoba')
-    expect(Math.round(distanceKm(48.8566, 2.3522, 51.5074, -0.1278))).toBe(344)
+  it('only tells what the sources say', () => {
+    expect(meteoriteStory(find('Orgueil'), 'fr')).toBe('Vue en train de tomber en 1864')
+    expect(meteoriteStory({ ...find('Hoba'), fell: null, year: null }, 'fr')).toBe('Année inconnue')
+    expect(massLabel(60_000_000, 'fr')).toBe('60 tonnes')
+    expect(massLabel(720, 'en')).toBe('720 g')
   })
 })

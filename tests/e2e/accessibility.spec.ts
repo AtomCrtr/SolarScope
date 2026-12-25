@@ -147,7 +147,10 @@ test('the homepage keeps its learning paths visible in a short desktop viewport'
 
 test('the mobile learning guide keeps its summary visible and resumes the last opened step', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.addInitScript(() => localStorage.setItem('solarscope:guide:mars:section', 'challenge'))
+  await page.addInitScript(() => {
+    // Only on the first visit: the script also runs on reload and must not undo the child's choice.
+    if (!localStorage.getItem('solarscope:guide:mars:section')) localStorage.setItem('solarscope:guide:mars:section', 'challenge')
+  })
   await page.goto('/mars', { waitUntil: 'domcontentloaded' })
 
   const guide = page.locator('[data-learning-guide="mars"]')
@@ -250,16 +253,11 @@ test('Mars and meteorite dashboards keep balanced cards without empty panel gaps
   const meteoriteHeights = await meteoriteCards.evaluateAll(cards => cards.map(card => card.getBoundingClientRect().height))
   expect(Math.max(...meteoriteHeights) - Math.min(...meteoriteHeights)).toBeLessThanOrEqual(1)
 
-  const classBars = page.locator('.meteorite-class-bars')
-  const typeGrid = page.locator('.meteorite-type-grid')
-  await classBars.scrollIntoViewIfNeeded()
-  const barsBounds = await classBars.boundingBox()
-  const typesBounds = await typeGrid.boundingBox()
-  expect(barsBounds).not.toBeNull()
-  expect(typesBounds).not.toBeNull()
-  if (barsBounds && typesBounds) {
-    expect(typesBounds.y - (barsBounds.y + barsBounds.height)).toBeLessThanOrEqual(24)
-  }
+  const familiesTitle = page.locator('#meteorite-families-title')
+  await familiesTitle.scrollIntoViewIfNeeded()
+  const titleBounds = (await familiesTitle.boundingBox())!
+  const typesBounds = (await page.locator('.meteorite-type-grid').boundingBox())!
+  expect(typesBounds.y - (titleBounds.y + titleBounds.height)).toBeLessThanOrEqual(24)
 })
 
 test('the mission action remains inside the notebook at common viewport sizes', async ({ page }) => {
