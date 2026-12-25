@@ -25,6 +25,8 @@ for (const route of [...lessonRoutes, '/sources']) {
 test('lessons start close to the page title on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/missions', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('.page-subtitle')).toBeVisible()
+  await expect(page.locator('.kids-guide')).toBeVisible()
   const subtitle = (await page.locator('.page-subtitle').boundingBox())!
   const lesson = (await page.locator('.kids-guide').boundingBox())!
   expect(lesson.y - (subtitle.y + subtitle.height)).toBeLessThanOrEqual(64)
@@ -41,6 +43,17 @@ test('page titles fit beside their patch on the smallest phones', async ({ page 
     expect(overflow, route).toBeLessThanOrEqual(1)
     const widths = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(widths, route).toBeLessThanOrEqual(1)
+  }
+})
+
+test('the navigation bar still fits in a wide font, before the site font arrives', async ({ page }) => {
+  await page.route(/\.woff2/, route => route.abort())
+  for (const width of [320, 390, 1024, 1100, 1200]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/soleil', { waitUntil: 'domcontentloaded' })
+    await page.addStyleTag({ content: '.site-navbar-surface * { font-family: "DejaVu Sans", Verdana, sans-serif !important; }' })
+    const actions = (await page.locator('.site-navbar-actions').boundingBox())!
+    expect(actions.x + actions.width, `${width} px`).toBeLessThanOrEqual(width)
   }
 })
 

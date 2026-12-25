@@ -212,7 +212,7 @@ export default function AsteroidsPage() {
 
             {/* Famous asteroids */}
             <h2 className="section-title" style={{ color: 'var(--text)', marginBottom: '1rem' }}>{t.famous}</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '1rem', marginBottom: '2rem' }}>
                 {FAMOUS_ASTEROIDS.map(a => (
                     <div key={a.name.fr} className="card" style={{ padding: '1.25rem', borderLeft: `4px solid ${a.color}` }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>

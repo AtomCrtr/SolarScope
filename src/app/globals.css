@@ -1697,7 +1697,13 @@ body:has(.home-mission-board) main > div:first-child { display: none; }
 .solarbot-launcher { position: relative; }
 .solarbot-toggle { display: inline-flex; min-width: 44px; height: 44px; align-items: center; justify-content: center; gap: 0.4rem; padding: 0 0.7rem; border: 0; border-radius: 0.8rem; color: #1b1030; background: var(--sun); font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; cursor: pointer; }
 .solarbot-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-@media (min-width: 1024px) and (max-width: 1199.98px) { .solarbot-toggle span[aria-hidden] { display: none; } }
+/* Compact header: it must also fit in a wider fallback font, before the site font arrives. */
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .solarbot-toggle span[aria-hidden] { display: none; }
+  .site-navbar-inner { gap: 0.5rem !important; padding-inline: 1rem !important; }
+  .site-desktop-nav > a,
+  .site-desktop-nav > div > button { padding-inline: 8px !important; }
+}
 .solar-map-planet { cursor: pointer; outline: none; }
 .solar-map-planet:hover circle:first-of-type,
 .solar-map-planet:focus-visible circle:first-of-type { stroke: var(--sun); stroke-width: 2; }
@@ -2255,5 +2261,6 @@ a { text-underline-offset: 3px; }
 @media (max-width: 360px) {
   .page-header .page-title { hyphens: auto; }
   .site-navbar-inner { padding-inline: 0.75rem !important; }
+  .site-navbar-inner > a > span { font-size: 1.1rem !important; }
   .locale-switcher a { min-width: 40px; padding-inline: 0.4rem; }
 }

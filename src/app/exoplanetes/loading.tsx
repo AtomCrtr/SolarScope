@@ -13,7 +13,7 @@ export default function Loading() {
                 ))}
             </div>
             {/* Planet cards */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '1rem' }}>
                 {[...Array(6)].map((_, i) => (
                     <div key={i} style={{ height: 200, borderRadius: '0.875rem', background: 'rgba(255,255,255,0.04)', borderLeft: '4px solid rgba(255,255,255,0.06)', animation: 'pulse 1.6s ease-in-out infinite', animationDelay: `${i * 0.06}s` }} />
                 ))}

@@ -9,8 +9,8 @@ export default function Loading() {
         <div className="container" style={{ paddingTop: '3rem', paddingBottom: '6rem' }}>
             <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
                 <div style={{ width: 200, height: 24, borderRadius: 99, background: 'rgba(249,115,22,0.12)', margin: '0 auto 1rem', animation: 'pulse 1.6s ease-in-out infinite' }} />
-                <div style={{ width: 300, height: 48, borderRadius: 12, background: 'rgba(255,255,255,0.06)', margin: '0 auto 0.75rem' }} />
-                <div style={{ width: 380, height: 20, borderRadius: 8, background: 'rgba(255,255,255,0.04)', margin: '0 auto' }} />
+                <div style={{ width: 'min(300px, 100%)', height: 48, borderRadius: 12, background: 'rgba(255,255,255,0.06)', margin: '0 auto 0.75rem' }} />
+                <div style={{ width: 'min(380px, 100%)', height: 20, borderRadius: 8, background: 'rgba(255,255,255,0.04)', margin: '0 auto' }} />
             </div>
             {/* Stat cards */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.625rem', marginBottom: '2rem' }}>

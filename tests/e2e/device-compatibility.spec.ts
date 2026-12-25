@@ -28,6 +28,26 @@ test('every public page fits the configured phone or tablet', async ({ page }) =
   for (const route of routes) await expectPageToFit(page, route)
 })
 
+test('pages never get wider than a phone while they load', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.addInitScript(() => {
+    const widest = { value: 0 }
+    Object.assign(window, { widest })
+    const check = () => {
+      const root = document.documentElement
+      if (root) widest.value = Math.max(widest.value, root.scrollWidth - root.clientWidth)
+      requestAnimationFrame(check)
+    }
+    requestAnimationFrame(check)
+  })
+  // The pages that show a loading screen first.
+  for (const route of ['/meteorites', '/planetes', '/exoplanetes', '/actualites', '/quiz']) {
+    await page.goto(route, { waitUntil: 'load' })
+    const extra = await page.evaluate(() => (window as unknown as { widest: { value: number } }).widest.value)
+    expect(extra, route).toBeLessThanOrEqual(1)
+  }
+})
+
 test('public pages also fit in landscape on touch devices', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'desktop', 'Desktop already exercises a wide landscape viewport')
   const viewport = page.viewportSize()
